@@ -1,0 +1,3 @@
+{"name": "non-package writer", "expected": true, "event": {"TargetFilename": "/etc/legal", "Image": "/usr/bin/touch"}}
+{"name": "package manager excluded", "expected": false, "event": {"TargetFilename": "/etc/legal", "Image": "/usr/bin/dpkg"}}
+{"name": "other path", "expected": false, "event": {"TargetFilename": "/etc/legal.old", "Image": "/usr/bin/touch"}}

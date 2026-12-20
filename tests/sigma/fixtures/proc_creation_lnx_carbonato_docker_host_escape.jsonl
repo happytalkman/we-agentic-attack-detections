@@ -1,0 +1,6 @@
+{"name": "namespace and payload markers in sample log", "expected": true, "event": {"CommandLine": "nsenter [sample] -t 1 -m -u -n -i [sample] .hermes"}}
+{"name": "distinctive name", "expected": true, "event": {"CommandLine": "logger netns-probe"}}
+{"name": "unexpected executable path", "expected": true, "event": {"Image": "/usr/sbin/systemd-logind"}}
+{"name": "routine namespace diagnostics", "expected": false, "event": {"CommandLine": "nsenter -t 1 -m -u -n -i [diagnostics]"}}
+{"name": "ordinary service binary", "expected": false, "event": {"Image": "/usr/lib/systemd/systemd-logind"}}
+{"name": "payload marker alone", "expected": false, "event": {"CommandLine": "reader /etc/rc.local"}}

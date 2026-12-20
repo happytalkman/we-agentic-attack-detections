@@ -1,0 +1,3 @@
+{"name": "package archive", "expected": true, "event": {"c-uri": "/pool/kali-linux-headless_1.deb"}}
+{"name": "other package", "expected": false, "event": {"c-uri": "/pool/kali-linux-core_1.deb"}}
+{"name": "unrelated archive", "expected": false, "event": {"c-uri": "/pool/browser-headless.deb"}}

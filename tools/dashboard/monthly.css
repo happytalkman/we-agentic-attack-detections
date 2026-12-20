@@ -1,0 +1,85 @@
+.month-demo :is(#deadlines,#qualityNotice){display:none}
+#monthEnd{font:inherit;border:1px solid #dfe2ed;background:white;color:#253352;padding:7px;border-radius:8px;min-height:38px}
+.months{font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;word-break:keep-all}
+.months h2{margin:0;font-size:17px;letter-spacing:-.4px}
+.months p{margin:6px 0}
+.months .month-note{font-size:13px;color:#535e79;margin-bottom:16px}
+.month-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.month-stats div,.month-card{background:white;border:1px solid #e4e7f0;box-shadow:0 2px 5px #24234a04;border-radius:14px;min-width:0;padding:18px 20px}
+.month-stats div:first-child{border-color:#c8bef7;background:#f3f0ff}
+.month-stats div:first-child b{color:#553bc2}
+.month-stats b{font-size:28px;display:block;margin:5px 0}
+.month-stats span{font-weight:600;color:#45506e}
+.months small,.month-method{display:block;color:#64708c;font-size:12px}
+.month-card,.month-method{margin:16px 0}
+.improvement-title,.month-title,.month-legend,.month-choice{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.improvement-title,.month-title{justify-content:space-between}
+.month-choice{gap:4px}
+.month-choice button{font-size:13px;border-radius:7px;padding:7px 10px}
+.month-choice button[aria-pressed=true]{background:#6549df;color:white}
+.month-legend{font-size:12px;gap:14px;margin:16px 0 10px}
+.month-legend b{color:#583fc1}
+.month-scroll{overflow:auto}
+.month-chart{display:flex;position:relative;min-width:var(--width)}
+.month-col{display:grid;flex:1;grid-template-rows:24px 138px 26px;text-align:center;font-size:12px;font-weight:600}
+.month-col small{padding-top:7px;font-weight:500}
+.month-col div{display:flex;align-items:flex-end;justify-content:center;background:repeating-linear-gradient(to top,#eff0f6 0 1px,transparent 1px 25%)}
+.month-col i{background:currentColor;border-radius:5px 5px 0 0;width:min(50%,48px);opacity:.82;print-color-adjust:exact}
+.goal-line{position:absolute;left:0;right:0;border-top:2px dashed #8168cf;z-index:1;pointer-events:none}
+.months .pass{color:#097c73}
+.months .miss{color:#b64628}
+.months button.miss{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.months .held{color:#788298}
+.months table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:13px;margin-top:14px}
+.months th,.months td{padding:11px 9px;border-bottom:1px solid #eceff5}
+.months thead th{background:#f6f7fc;color:#37415e;font-weight:600}
+.months table small{font-size:11px;font-weight:400}
+#missedGoal{max-width:100%;padding:8px 12px;border:1px solid #dfe2ed;border-radius:8px;background:white;color:#37415e;font-size:13px}
+.action-guide{padding:12px 15px;margin:14px 0 18px;background:#f5f4ff;border-radius:10px;color:#414974;font-size:13px}
+.action-guide p{margin-bottom:0}
+.action-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #eceff5;font-size:13px}
+.action-row>div:first-child,.action-log{min-width:0;overflow-wrap:anywhere;word-break:normal}
+.action-row>:last-child{flex-shrink:0;text-align:right}
+#driverRows,.action-history .improvement-title{margin:10px 0}
+.action-history{margin-top:18px;padding-top:14px;border-top:1px solid #e4e7f0}
+.action-history summary{cursor:pointer;color:#553bc2;font-weight:600}
+.action-log{padding-left:18px;font-size:13px}
+.action-log small{display:block;color:#64708c}
+.action-log p{white-space:pre-wrap}
+#actionError{color:#ac2045}
+.streak-notice,#dueNotice{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13px;margin:12px 0;padding:10px 12px;border-radius:9px}
+.streak-notice{background:#fff6e7;color:#854609}
+.streak-notice :is(button,span){font-size:12px;text-align:left;display:inline}
+.streak-notice button{text-decoration:underline;text-underline-offset:3px}
+#dueNotice{background:#ffeff0;text-align:left}
+#dueNotice,.months .due-late{font-weight:600;color:#a32c42}
+.months .due-today{color:#955007;font-weight:600}
+.action-history [data-effect]{font-weight:600;margin-top:4px}
+@media(max-width:970px){aside{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-between}}
+@media(max-width:540px){#nav{grid-template-columns:repeat(4,minmax(0,1fr))}#nav button{padding:8px 2px}}
+@media screen and (max-width:700px){
+  .month-stats{grid-template-columns:1fr 1fr;gap:8px}
+  .month-stats div,.month-card{padding:13px}
+  .month-stats div:first-child{grid-column:1/-1}
+  .month-stats b{font-size:23px}
+  .month-choice button{font-size:12px;padding:6px}
+  .month-legend{gap:9px}
+  .months table,.months tbody{display:block}
+  .months thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+  .months tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px 0;border-top:1px solid #e1e3eb}
+  .months tbody th,.months tbody td{padding:0;border:0;white-space:normal}
+  .months tbody th{background:none;font-weight:700;color:#543ac2}
+  .months td[data-label]::before{content:attr(data-label);display:block;color:#535e77;font-size:12px}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{padding:0!important;background:white!important}
+  .month-scroll{overflow:visible}
+  .month-chart{min-width:0}
+  .month-stats div,.month-card{box-shadow:none;padding:10px}
+  .month-stats b{font-size:20px}
+  .months table,.months small{font-size:10px}
+  .months th,.months td{padding:5px 4px}
+  .month-stats,.month-chart,tr,.month-method{break-inside:avoid}
+  .month-title,h2{break-after:avoid}
+}

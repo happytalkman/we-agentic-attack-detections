@@ -46,10 +46,11 @@ def rule_files():
 
 def load_rule(path):
     """The detection rule in a file, or None when the file only holds correlation rules."""
-    for doc in yaml.safe_load_all(path.read_text(encoding="utf-8")):
-        if doc and "correlation" not in doc:
-            return SigmaRule.from_dict(doc)
-    return None
+    rules = [doc for doc in yaml.safe_load_all(path.read_text(encoding="utf-8"))
+             if doc and "correlation" not in doc]
+    if len(rules) > 1:
+        raise ValueError("each detection rule needs its own file and fixture")
+    return SigmaRule.from_dict(rules[0]) if rules else None
 
 
 def string_regex(value):
@@ -122,7 +123,11 @@ def main():
             rule = load_rule(path)
             if rule is not None:
                 rule_matches(rule, {})  # proves the evaluator supports everything the rule uses
+                if path.stem in rules:
+                    fail(f"{path.name}: duplicate rule name would share a fixture")
                 rules[path.stem] = rule
+                if not (FIXTURES / f"{path.stem}.jsonl").is_file():
+                    fail(f"{path.name}: missing test events in {path.stem}.jsonl")
         except Exception as e:  # noqa: BLE001 - report every rule, then fail
             fail(f"{path.relative_to(ROOT).as_posix()}: cannot be evaluated: {type(e).__name__}: {e}")
 

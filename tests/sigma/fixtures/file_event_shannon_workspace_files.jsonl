@@ -1,0 +1,7 @@
+{"name": "session state", "expected": true, "event": {"TargetFilename": "/tmp/.shannon/session.json"}}
+{"name": "Windows report", "expected": true, "event": {"TargetFilename": "C:\\test\\.shannon\\deliverables\\web_app_deliverable.md"}}
+{"name": "browser config", "expected": true, "event": {"TargetFilename": "/tmp/.shannon/.playwright/cli.config.json"}}
+{"name": "configuration", "expected": true, "event": {"TargetFilename": "/tmp/.shannon/config.toml"}}
+{"name": "session backup", "expected": false, "event": {"TargetFilename": "/tmp/.shannon/session.json.old"}}
+{"name": "report outside workspace", "expected": false, "event": {"TargetFilename": "/tmp/deliverables/web_app_deliverable.md"}}
+{"name": "regular browser config", "expected": false, "event": {"TargetFilename": "/tmp/.playwright/cli.config.json"}}

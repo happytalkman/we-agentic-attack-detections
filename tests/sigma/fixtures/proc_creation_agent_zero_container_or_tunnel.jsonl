@@ -1,0 +1,5 @@
+{"name": "image tag", "expected": true, "event": {"CommandLine": "image agent0ai/agent-zero:latest"}}
+{"name": "update manager", "expected": true, "event": {"CommandLine": "self_update_manager.py docker-run-ui"}}
+{"name": "tunnel path", "expected": true, "event": {"CommandLine": "python /a0/run_tunnel.py"}}
+{"name": "different tunnel directory", "expected": false, "event": {"CommandLine": "python /app/run_tunnel.py"}}
+{"name": "ordinary updater", "expected": false, "event": {"CommandLine": "self_update_manager.py status"}}

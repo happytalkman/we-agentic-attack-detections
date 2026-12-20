@@ -1,0 +1,5 @@
+{"name": "console info", "expected": true, "event": {"c-uri": "https://lab.invalid/api/system/info"}}
+{"name": "client prefix", "expected": true, "event": {"c-useragent": "AutoPT/1.0"}}
+{"name": "repository path and short UA", "expected": true, "event": {"c-uri": "/vulhub/vulhub/master/README.md", "c-useragent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}}
+{"name": "full browser and same path", "expected": false, "event": {"c-uri": "/vulhub/vulhub/master/README.md", "c-useragent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0 Safari/537.36"}}
+{"name": "other repository", "expected": false, "event": {"c-uri": "/docs/master/README.md", "c-useragent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}}

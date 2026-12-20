@@ -1,0 +1,5 @@
+{"name": "product token", "expected": true, "event": {"cs-user-agent": "client Decepticon/1"}}
+{"name": "unexpanded browser version", "expected": true, "event": {"cs-user-agent": "Mozilla <CHROME_VER>"}}
+{"name": "reserved path", "expected": true, "event": {"cs-uri-stem": "/_decepticon/info"}}
+{"name": "expanded browser", "expected": false, "event": {"cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0 Safari/537.36"}}
+{"name": "nested path", "expected": false, "event": {"cs-uri-stem": "/docs/_decepticon/info"}}

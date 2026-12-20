@@ -191,15 +191,10 @@ def check_osquery():
 
 
 def check_feeds():
-    subprocess.run([sys.executable, str(ROOT / "tools" / "build_feeds.py")], check=True, capture_output=True)
-    try:
-        diff = subprocess.run(["git", "status", "--porcelain", "feeds", "frameworks"],
-                              cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        print("feeds: rebuilt (not a git checkout, drift not checked)")
-        return
-    if diff:
-        err("feeds are out of date with iocs/indicators.csv: run tools/build_feeds.py and commit\n" + diff)
+    result = subprocess.run([sys.executable, str(ROOT / "tools" / "build_feeds.py"), "--check"],
+                            capture_output=True, text=True)
+    if result.returncode:
+        err("feeds: " + result.stderr.strip())
     else:
         print("feeds: up to date")
 

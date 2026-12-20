@@ -1,0 +1,143 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>2026-12-01 월간 탐지 보고서 · 예시 경보</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5fc;color:#1c2440;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;margin:0}
+main{max-width:970px;margin:24px auto;background:white;padding:40px;border-top:5px solid #624ad7}
+header,.rank{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{font-weight:700;color:#624ad7}header span{padding:4px 10px;background:#eeeafd;border-radius:6px}
+h1{margin:20px 0 0;letter-spacing:-1px}h2{font-size:16px;margin:18px 0 10px}p{color:#546180;margin:6px 0}
+.metrics,.pair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 10px}
+.metrics div{background:#f4f5fc;padding:14px 18px;border-radius:9px;color:#546180}.metrics b{display:block;font-size:26px;color:#212743}.metrics div:nth-child(2) b,strong{color:#c23859}
+.pair{grid-template-columns:2fr 3fr;gap:28px;margin-top:0}.rank{border-top:1px solid #e3e8f3;padding:7px 0;font-size:13px}
+.rank b{color:#624ad7;white-space:nowrap}span,td{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:13px}
+article{border-top:1px solid #dfe4ef;margin-top:10px;padding:10px 0;font-size:13px;overflow-wrap:anywhere;break-inside:avoid}
+.summary{display:flex;gap:10px;align-items:center;margin:0 0 7px;color:#596580}
+.summary b{white-space:nowrap;padding:2px 7px;border-radius:5px;background:#eeeefe;color:#5344ae}
+.summary b.p0{background:#ffebee;color:#ae2344}.summary b.p1{background:#fff1d9;color:#944900}
+summary{cursor:pointer;color:#5747b9;margin-top:7px}ul{padding-left:20px}
+td,th{text-align:left;padding:9px;border-bottom:1px solid #e3e8f3}th{white-space:nowrap;background:#f4f5fb}
+.trend{display:grid;grid-template-columns:84px 1fr 80px;align-items:center;gap:10px;font-size:13px;margin:6px 0;break-inside:avoid}
+.trend b{text-align:right}.trend i{background:#7663d9;height:8px;border-radius:5px;print-color-adjust:exact}
+.coverage{padding:10px 14px;background:#fff4db;color:#71480e;border-radius:8px}th{white-space:normal}table{table-layout:fixed}
+footer{font-size:12px;margin-top:20px;border-top:1px solid #d9deed;padding-top:10px}
+.operations div:nth-child(2) b{color:#212743}.operations div:last-child b{color:#ac2045}
+.score-overview{border-left:4px solid #6549df;background:#f6f5fd;margin:18px 0 0;padding:12px 16px;break-inside:avoid}
+.score-overview h2{margin:0}.platform-results th:first-child{width:19%}.platform-results th:last-child{width:21%}
+.priority div{margin-top:4px;color:#5142a5}.platform-results{break-inside:avoid}
+.score-line{display:grid;grid-template-columns:1fr 20% 58px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #e3e8f3;break-inside:avoid;font-size:13px}
+.score-line small{display:block;color:#546180}.score-line b{text-align:right;color:#5142a5}
+.score-line i{background:#eae8f9;display:block;border-radius:6px;height:8px;print-color-adjust:exact}.score-line i i{background:#6549df}
+.operations,.score-overview,main>p,main>h2{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:500px){
+  .platform-results,.platform-results tbody{display:block}
+  .platform-results thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+  .platform-results tr{display:grid;grid-template-columns:repeat(2,1fr);margin:10px 0;border:1px solid #e3e8f3;border-radius:9px}
+  .platform-results tr td{border:none;padding:6px 10px;font-size:13px}
+  .platform-results td:first-child,.platform-results td:last-child{grid-column:1/-1}
+  .platform-results td:first-child{font-weight:bold;color:#5142a5}
+  .platform-results td[data-label]::before{content:attr(data-label);display:block;color:#546180;font-size:12px}
+  .platform-results br{display:none}.platform-results td:last-child br{display:block}
+  .score-line{grid-template-columns:1fr 48px;gap:6px}.score-line i{display:none}
+}
+@media(max-width:650px){main{margin:0;padding:16px}.metrics{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr;gap:0}table{font-size:11px}td,th{padding:5px}}
+@media print{@page{size:A4;margin:14mm}body{background:white;font-size:12px}main{padding:10px 0;margin:0}tr,.rank{break-inside:avoid}h2{break-after:avoid}.pair{grid-template-columns:2fr 3fr}td,th{padding:5px}}
+</style></head><body><main><header>WeAgentic　/　보안 관제<span>예시 경보</span></header>
+<h1>월간 탐지 보고서</h1><p>2026-12-01 – 2026-12-31 KST　·　Splunk 429건　·　Elastic 267건</p>
+<p class="coverage">가상 경보와 처리 기록입니다. 예시 자료 범위는 2026-12-06 – 2026-12-20 KST입니다. 범위 밖의 자료는 포함되지 않습니다.</p>
+
+<section class="metrics"><div>전체 탐지<b>696</b></div><div>고위험<b>358</b></div><div>탐지 대상<b>48</b></div><div>프레임워크<b>11</b></div></section>
+<p><b>직전 기간 비교</b>　이전 기간과 비교할 자료가 부족합니다.</p>
+<p>심각 25　·　높음 333　·　보통 311　·　낮음 27　·　정보 0　·　미분류 0</p>
+<section class="pair"><div><h2>주요 프레임워크</h2><div class="rank"><span>ARTEX</span><b>210</b></div><div class="rank"><span>PentAGI</span><b>157</b></div><div class="rank"><span>HexStrike</span><b>107</b></div><div class="rank"><span>Decepticon</span><b>68</b></div><div class="rank"><span>Hermes Agent</span><b>60</b></div></div><div><h2>주요 탐지 규칙</h2><div class="rank"><span>PentAGI - Agent Command Wrapper</span><b>35</b></div><div class="rank"><span>PentAGI - Console API Requested Through a Proxy</span><b>32</b></div><div class="rank"><span>HexStrike - Server or MCP Client Process</span><b>31</b></div><div class="rank"><span>DNS Query for the PentAGI Update Service</span><b>30</b></div><div class="rank"><span>PentAGI - DNS Query for the PentAGI Update Service</span><b>30</b></div></div></section>
+<h2>처리 현황 · 보고서 생성 시점</h2><p>미처리 77건　·　확인 중 89건　·　오탐 106건　·　처리 완료 424건</p>
+        <p>평균 처리 시간 4시간 17분 · 처리 기한 초과 <strong>145건</strong> · 완료 건 준수율 70.3% (298/424)</p>
+        <p>지연 기준 시각 2026-12-20 08:45:11 KST · 목표 시간은 심각 1시간, 높음 4시간, 보통 24시간, 낮음 72시간, 정보 168시간, 미분류 4시간입니다.</p>
+        <p>이력이 없는 경보는 미처리로 봅니다. 준수율은 유효한 완료 건 중 탐지부터 마지막 완료까지 목표 시간을 지킨 비율입니다. 오탐은 제외합니다.</p><h2>담당자별 실적 · 현재 배정 기준</h2>
+        <table><thead><tr><th>담당자</th><th>전체</th><th>지연</th><th>완료</th><th>준수율</th><th>평균 시간</th></tr></thead><tbody>
+        <tr><td>미지정</td><td>77</td><td>63</td><td>0</td><td>—</td><td>—</td></tr><tr><td>관제 3조</td><td>207</td><td>28</td><td>143</td><td>68.5%</td><td>4시간 14분</td></tr><tr><td>관제 1조</td><td>206</td><td>27</td><td>140</td><td>68.6%</td><td>4시간 19분</td></tr><tr><td>관제 2조</td><td>206</td><td>27</td><td>141</td><td>73.8%</td><td>4시간 18분</td></tr></tbody></table><h2>일별 탐지 · 경보가 있는 날짜</h2><p>전체 / 고위험　·　15일에 경보가 기록됐습니다.</p>
+        <div class="trend"><span>2026-12-06</span><i style="width:12.048192771084338%"></i><b>10 / 5</b></div><div class="trend"><span>2026-12-07</span><i style="width:42.16867469879518%"></i><b>35 / 19</b></div><div class="trend"><span>2026-12-08</span><i style="width:42.16867469879518%"></i><b>35 / 23</b></div><div class="trend"><span>2026-12-09</span><i style="width:39.75903614457831%"></i><b>33 / 11</b></div><div class="trend"><span>2026-12-10</span><i style="width:54.21686746987952%"></i><b>45 / 16</b></div><div class="trend"><span>2026-12-11</span><i style="width:48.19277108433735%"></i><b>40 / 21</b></div><div class="trend"><span>2026-12-12</span><i style="width:46.98795180722892%"></i><b>39 / 16</b></div><div class="trend"><span>2026-12-13</span><i style="width:43.373493975903614%"></i><b>36 / 19</b></div><div class="trend"><span>2026-12-14</span><i style="width:60.24096385542169%"></i><b>50 / 30</b></div><div class="trend"><span>2026-12-15</span><i style="width:53.01204819277108%"></i><b>44 / 22</b></div><div class="trend"><span>2026-12-16</span><i style="width:75.90361445783132%"></i><b>63 / 38</b></div><div class="trend"><span>2026-12-17</span><i style="width:85.5421686746988%"></i><b>71 / 38</b></div><div class="trend"><span>2026-12-18</span><i style="width:100%"></i><b>83 / 46</b></div><div class="trend"><span>2026-12-19</span><i style="width:100%"></i><b>83 / 37</b></div><div class="trend"><span>2026-12-20</span><i style="width:34.93975903614458%"></i><b>29 / 17</b></div><h2>탐지 품질 · 플랫폼별 규칙</h2>
+        <p>규칙 관측률 13.7% (등록 839개 중 115개)　·　미연결 규칙 0개　·　반복 경보 11건</p>
+        <p>종결 중 오탐 비중 20% (종결 530건 중 오탐 106건)</p>
+        <p>현재 자료에서 경보가 발생한 등록 규칙을 집계했습니다. 경보가 없는 규칙의 배포 여부는 알 수 없습니다.</p>
+        <section class="pair"><div><h2>반복 경보 상위 5개 · 추가 건수</h2><div class="rank"><span>Elastic · Cain XSS Echo Marker in Web Logs · 02d84781-b039-59de-a12a-f746c2fbb153</span><b>10</b></div><div class="rank"><span>Splunk · ARTEX - Artifact Names in Command Lines</span><b>1</b></div></div>
+        <div><h2>오탐 비중 상위 5개 · 오탐 / 종결</h2><div class="rank"><span>Splunk · HexStrike - Tool API Requested Through a Proxy</span><b>50% (8/16)</b></div><div class="rank"><span>Splunk · ARTEX - User Agent in AWS CloudTrail</span><b>42.9% (3/7)</b></div><div class="rank"><span>Splunk · ARTEX - Norma WebFetch Code-Default User Agent in Proxy Logs</span><b>40% (2/5)</b></div><div class="rank"><span>Elastic · ARTEX Norma WebFetch Code-Default User Agent in Web Logs · 351508db-04ef-4ce9-bbc4-0034eac43ddb</span><b>40% (2/5)</b></div><div class="rank"><span>Elastic · DNS Query for Reported ARTEX Infrastructure · 7229e832-84df-55f9-b5bc-3d9591d5abbb</span><b>40% (2/5)</b></div></div></section>
+        <h2>개선 후보 2개 · 최대 5개 표시</h2><p>규칙 평균 78.3점　·　채점 31개　·　보류 84개</p>
+        <p>이전 기간 자료가 부족해 점수 비교를 보류했습니다.</p><article class="priority"><b>1위　Elastic · Cain XSS Echo Marker in Web Logs · 02d84781-b039-59de-a12a-f746c2fbb153</b>
+        <div>검토 대상 10건 · 반복 원인 확인 · 50점</div>
+        <p>경보 18건 중 반복 10건　·　종결 16건 중 오탐 1건 (오탐 포함 1개 묶음)</p></article><article class="priority"><b>2위　Splunk · HexStrike - Tool API Requested Through a Proxy</b>
+        <div>검토 대상 8건 · 탐지 조건 검토 · 50점</div>
+        <p>경보 18건 중 반복 0건　·　종결 16건 중 오탐 8건 (오탐 포함 8개 묶음)</p></article>
+        <p>운영 품질 점수는 처리 완료가 있는 묶음 수를 종결 경보 수로 나눈 백분율입니다. 한 묶음은 최대 1건만 인정합니다. 종결 5건 이상, 종결 경보가 있는 묶음 3개 이상, 전체 경보의 절반 이상 종결된 규칙만 채점합니다. 탐지 정확도나 위협 수준은 측정하지 않습니다.</p><p>개선 기준에 해당하는 오탐 또는 반복 경보 수가 많은 순서입니다. 두 기준에 모두 해당하는 경보는 한 번만 셉니다. 동률이면 충족한 기준 수, 전체 경보 수 순으로 정합니다.</p><p>오탐 비중은 오탐과 처리 완료로 종결한 경보 중 오탐의 비율입니다. 종결 5건 이상, 오탐 비중 50% 이상이며 3개 이상 묶음에서 오탐이 나오면 탐지 조건 검토를 권합니다. 같은 플랫폼·규칙·대상·분류에서 첫 경보 후 15분 이내에 추가로 발생한 경보가 3건 이상이고 전체의 50% 이상이면 반복 원인 확인을 권합니다. 대상이 없으면 각각 별도로 셉니다.</p><h2>직전 기간 대비 규칙별 변화</h2><p>두 기간을 모두 확인할 수 없어 규칙별 비교를 보류했습니다.</p><h2>경보 검토 · 684개 항목</h2>
+<p>즉시 검토 26　·　우선 검토 332　·　일반 검토 299　·　관찰 27</p>
+<p>같은 대상과 분류에서 같은 규칙이 최초 탐지부터 15분 이내에 반복된 묶음은 3개입니다. 두 플랫폼에서 탐지되거나 3건 이상 반복되면 검토 순위를 한 단계 올립니다.</p>
+<p>우선순위가 높은 항목부터 최대 8개를 표시합니다. 시각은 각 항목의 마지막 탐지 시각입니다.</p><article>
+        <div class="summary"><b class="p0">즉시 검토</b>
+          <span>2026-12-20 05:20:29　web-prod-07　·　Elastic · 1건</span></div>
+        <b>JSP Web Shell Names Seen in ARTEX Intrusions</b>
+        <p>최고 위험도 심각　|　파일 변경</p>
+        <div>파일 경로와 해시, 생성한 프로세스, 최초 변경 시각을 확인하세요.</div>
+        <details><summary>추가 확인 사항 및 관련 경보</summary><p>배포 기록과 대조하고 같은 해시나 경로가 다른 장비에도 나타나는지 확인하세요.</p>
+        <ul><li>2026-12-20 05:20:29 · Elastic · JSP Web Shell Names Seen in ARTEX Intrusions · ID 없음</li></ul></details>
+      </article><article>
+        <div class="summary"><b class="p0">즉시 검토</b>
+          <span>2026-12-19 19:54:53　ws-fin-03　·　Elastic · 1건</span></div>
+        <b>JSP Web Shell Names Seen in ARTEX Intrusions</b>
+        <p>최고 위험도 심각　|　파일 변경</p>
+        <div>파일 경로와 해시, 생성한 프로세스, 최초 변경 시각을 확인하세요.</div>
+        <details><summary>추가 확인 사항 및 관련 경보</summary><p>배포 기록과 대조하고 같은 해시나 경로가 다른 장비에도 나타나는지 확인하세요.</p>
+        <ul><li>2026-12-19 19:54:53 · Elastic · JSP Web Shell Names Seen in ARTEX Intrusions · ID 없음</li></ul></details>
+      </article><article>
+        <div class="summary"><b class="p0">즉시 검토</b>
+          <span>2026-12-19 11:31:20　ops-06　·　Splunk · 1건</span></div>
+        <b>ARTEX - JSP Web Shell Names Seen in ARTEX Intrusions</b>
+        <p>최고 위험도 심각　|　파일 변경</p>
+        <div>파일 경로와 해시, 생성한 프로세스, 최초 변경 시각을 확인하세요.</div>
+        <details><summary>추가 확인 사항 및 관련 경보</summary><p>배포 기록과 대조하고 같은 해시나 경로가 다른 장비에도 나타나는지 확인하세요.</p>
+        <ul><li>2026-12-19 11:31:20 · Splunk · ARTEX - JSP Web Shell Names Seen in ARTEX Intrusions · ID 없음</li></ul></details>
+      </article><article>
+        <div class="summary"><b class="p0">즉시 검토</b>
+          <span>2026-12-19 05:01:49　db-test-07　·　Splunk · 1건</span></div>
+        <b>ARTEX - JSP Web Shell Names Seen in ARTEX Intrusions</b>
+        <p>최고 위험도 심각　|　파일 변경</p>
+        <div>파일 경로와 해시, 생성한 프로세스, 최초 변경 시각을 확인하세요.</div>
+        <details><summary>추가 확인 사항 및 관련 경보</summary><p>배포 기록과 대조하고 같은 해시나 경로가 다른 장비에도 나타나는지 확인하세요.</p>
+        <ul><li>2026-12-19 05:01:49 · Splunk · ARTEX - JSP Web Shell Names Seen in ARTEX Intrusions · ID 없음</li></ul></details>
+      </article><article>
+        <div class="summary"><b class="p0">즉시 검토</b>
+          <span>2026-12-19 04:43:41　dev-api-08　·　Splunk · 1건</span></div>
+        <b>ARTEX - Scheduled Task Disguised as Microsoft Edge Update in the SQL Server Toolkit</b>
+        <p>최고 위험도 심각　|　프로세스 실행</p>
+        <div>실행 계정, 부모 프로세스, 명령줄을 원본 로그와 대조하세요.</div>
+        <details><summary>추가 확인 사항 및 관련 경보</summary><p>같은 시각의 배포 작업과 실행 파일 서명을 확인하고 후속 파일 생성이나 외부 연결을 살펴보세요.</p>
+        <ul><li>2026-12-19 04:43:41 · Splunk · ARTEX - Scheduled Task Disguised as Microsoft Edge Update in the SQL Server Toolkit · ID 없음</li></ul></details>
+      </article><article>
+        <div class="summary"><b class="p0">즉시 검토</b>
+          <span>2026-12-18 21:49:07　db-test-04　·　Elastic · 1건</span></div>
+        <b>Scheduled Task Disguised as Microsoft Edge Update in the SQL Server Toolkit</b>
+        <p>최고 위험도 심각　|　프로세스 실행</p>
+        <div>실행 계정, 부모 프로세스, 명령줄을 원본 로그와 대조하세요.</div>
+        <details><summary>추가 확인 사항 및 관련 경보</summary><p>같은 시각의 배포 작업과 실행 파일 서명을 확인하고 후속 파일 생성이나 외부 연결을 살펴보세요.</p>
+        <ul><li>2026-12-18 21:49:07 · Elastic · Scheduled Task Disguised as Microsoft Edge Update in the SQL Server Toolkit · ID 없음</li></ul></details>
+      </article><article>
+        <div class="summary"><b class="p0">즉시 검토</b>
+          <span>2026-12-18 20:54:50　web-prod-02　·　Elastic · 1건</span></div>
+        <b>JSP Web Shell Names Seen in ARTEX Intrusions</b>
+        <p>최고 위험도 심각　|　파일 변경</p>
+        <div>파일 경로와 해시, 생성한 프로세스, 최초 변경 시각을 확인하세요.</div>
+        <details><summary>추가 확인 사항 및 관련 경보</summary><p>배포 기록과 대조하고 같은 해시나 경로가 다른 장비에도 나타나는지 확인하세요.</p>
+        <ul><li>2026-12-18 20:54:50 · Elastic · JSP Web Shell Names Seen in ARTEX Intrusions · ID 없음</li></ul></details>
+      </article><article>
+        <div class="summary"><b class="p0">즉시 검토</b>
+          <span>2026-12-18 18:00:35　db-test-07　·　Splunk · 1건</span></div>
+        <b>ARTEX - JSP Web Shell Names Seen in ARTEX Intrusions</b>
+        <p>최고 위험도 심각　|　파일 변경</p>
+        <div>파일 경로와 해시, 생성한 프로세스, 최초 변경 시각을 확인하세요.</div>
+        <details><summary>추가 확인 사항 및 관련 경보</summary><p>배포 기록과 대조하고 같은 해시나 경로가 다른 장비에도 나타나는지 확인하세요.</p>
+        <ul><li>2026-12-18 18:00:35 · Splunk · ARTEX - JSP Web Shell Names Seen in ARTEX Intrusions · ID 없음</li></ul></details>
+      </article><p>두 플랫폼이 공통 로그를 사용했는지 확인하세요. 원본 기록과 검토 결과를 보존하고 승인되지 않은 활동은 사고 대응 담당자에게 전달하세요.</p>
+<h2>IP 지표 검토</h2><p>저장소 2026-12-19 기준 자료를 2026-12-31 UTC 기준으로 집계했습니다. 검토 기한을 넘긴 지표는 24개, 60일 이내 도래 지표는 4개입니다.</p>
+
+<footer><p>생성 시각　2026-12-20 01:48:34 KST　·　경보 건수는 플랫폼별로 합산합니다. 한 경보에 여러 분류가 포함될 수 있습니다.</p>
+<p>내부 검토용 · 호스트명, 사용자명, IP 주소가 포함될 수 있습니다.</p></footer></main></body></html>

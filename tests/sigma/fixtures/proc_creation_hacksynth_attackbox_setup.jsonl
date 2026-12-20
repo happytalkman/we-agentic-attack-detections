@@ -1,0 +1,3 @@
+{"name": "package sequence in build log", "expected": true, "event": {"CommandLine": "[sample] install kali-linux-headless sshpass curl"}}
+{"name": "partial list", "expected": false, "event": {"CommandLine": "[sample] install kali-linux-headless curl"}}
+{"name": "alternate package order", "expected": false, "event": {"CommandLine": "[sample] install curl sshpass kali-linux-headless"}}

@@ -1,0 +1,3 @@
+{"name": "board page", "expected": true, "event": {"c-uri": "https://lab.invalid/__sapper_graph__/index.html"}}
+{"name": "missing slash", "expected": false, "event": {"c-uri": "https://lab.invalid/__sapper_graph__"}}
+{"name": "ordinary graph", "expected": false, "event": {"c-uri": "/sapper_graph/index.html"}}

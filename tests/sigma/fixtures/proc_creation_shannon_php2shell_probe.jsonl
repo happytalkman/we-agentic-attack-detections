@@ -1,0 +1,3 @@
+{"name": "flag and product in logged arguments", "expected": true, "event": {"CommandLine": "[sample] shannon [sample] --exp-php2shell"}}
+{"name": "flag alone", "expected": false, "event": {"CommandLine": "[sample] --exp-php2shell"}}
+{"name": "product alone", "expected": false, "event": {"CommandLine": "logger shannon"}}

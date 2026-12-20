@@ -1,0 +1,83 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>2026-12-07 주간 운영 성과 보고서 · 예시 경보</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5fc;color:#1c2440;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;margin:0}
+main{max-width:970px;margin:24px auto;background:white;padding:40px;border-top:5px solid #624ad7}
+header,.rank{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{font-weight:700;color:#624ad7}header span{padding:4px 10px;background:#eeeafd;border-radius:6px}
+h1{margin:20px 0 0;letter-spacing:-1px}h2{font-size:16px;margin:18px 0 10px}p{color:#546180;margin:6px 0}
+.metrics,.pair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 10px}
+.metrics div{background:#f4f5fc;padding:14px 18px;border-radius:9px;color:#546180}.metrics b{display:block;font-size:26px;color:#212743}.metrics div:nth-child(2) b,strong{color:#c23859}
+.pair{grid-template-columns:2fr 3fr;gap:28px;margin-top:0}.rank{border-top:1px solid #e3e8f3;padding:7px 0;font-size:13px}
+.rank b{color:#624ad7;white-space:nowrap}span,td{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:13px}
+article{border-top:1px solid #dfe4ef;margin-top:10px;padding:10px 0;font-size:13px;overflow-wrap:anywhere;break-inside:avoid}
+.summary{display:flex;gap:10px;align-items:center;margin:0 0 7px;color:#596580}
+.summary b{white-space:nowrap;padding:2px 7px;border-radius:5px;background:#eeeefe;color:#5344ae}
+.summary b.p0{background:#ffebee;color:#ae2344}.summary b.p1{background:#fff1d9;color:#944900}
+summary{cursor:pointer;color:#5747b9;margin-top:7px}ul{padding-left:20px}
+td,th{text-align:left;padding:9px;border-bottom:1px solid #e3e8f3}th{white-space:nowrap;background:#f4f5fb}
+.trend{display:grid;grid-template-columns:84px 1fr 80px;align-items:center;gap:10px;font-size:13px;margin:6px 0;break-inside:avoid}
+.trend b{text-align:right}.trend i{background:#7663d9;height:8px;border-radius:5px;print-color-adjust:exact}
+.coverage{padding:10px 14px;background:#fff4db;color:#71480e;border-radius:8px}th{white-space:normal}table{table-layout:fixed}
+footer{font-size:12px;margin-top:20px;border-top:1px solid #d9deed;padding-top:10px}
+.operations div:nth-child(2) b{color:#212743}.operations div:last-child b{color:#ac2045}
+.score-overview{border-left:4px solid #6549df;background:#f6f5fd;margin:18px 0 0;padding:12px 16px;break-inside:avoid}
+.score-overview h2{margin:0}.platform-results th:first-child{width:19%}.platform-results th:last-child{width:21%}
+.priority div{margin-top:4px;color:#5142a5}.platform-results{break-inside:avoid}
+.score-line{display:grid;grid-template-columns:1fr 20% 58px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #e3e8f3;break-inside:avoid;font-size:13px}
+.score-line small{display:block;color:#546180}.score-line b{text-align:right;color:#5142a5}
+.score-line i{background:#eae8f9;display:block;border-radius:6px;height:8px;print-color-adjust:exact}.score-line i i{background:#6549df}
+.operations,.score-overview,main>p,main>h2{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:500px){
+  .platform-results,.platform-results tbody{display:block}
+  .platform-results thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+  .platform-results tr{display:grid;grid-template-columns:repeat(2,1fr);margin:10px 0;border:1px solid #e3e8f3;border-radius:9px}
+  .platform-results tr td{border:none;padding:6px 10px;font-size:13px}
+  .platform-results td:first-child,.platform-results td:last-child{grid-column:1/-1}
+  .platform-results td:first-child{font-weight:bold;color:#5142a5}
+  .platform-results td[data-label]::before{content:attr(data-label);display:block;color:#546180;font-size:12px}
+  .platform-results br{display:none}.platform-results td:last-child br{display:block}
+  .score-line{grid-template-columns:1fr 48px;gap:6px}.score-line i{display:none}
+}
+@media(max-width:650px){main{margin:0;padding:16px}.metrics{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr;gap:0}table{font-size:11px}td,th{padding:5px}}
+@media print{@page{size:A4;margin:14mm}body{background:white;font-size:12px}main{padding:10px 0;margin:0}tr,.rank{break-inside:avoid}h2{break-after:avoid}.pair{grid-template-columns:2fr 3fr}td,th{padding:5px}}
+</style></head><body><main><header>WeAgentic　/　보안 관제<span>예시 경보</span></header>
+<h1>주간 운영 성과 보고서</h1><p>2026-12-07 – 2026-12-13 KST　·　Splunk 154건　·　Elastic 109건</p>
+<p class="coverage">가상 경보와 처리 기록입니다. 예시 자료 범위는 2026-11-29 – 2026-12-20 KST입니다. 범위 밖의 자료는 포함되지 않습니다.</p>
+<section class="metrics operations"><div>전체 경보<b>263</b><small>고위험 125건</small></div><div>종결률<b>77.9%</b><small>종결 205건</small></div><div>완료 건 준수율<b>72%</b><small>목표 이내 118 / 164건</small></div><div>기한 초과<b>58건</b><small>미종결 58건</small></div></section>
+        <p>2026-11-30 – 2026-12-06 KST 대비　전체 248건 → 263건 · 15건 증가 (+6.0%)　|　고위험 119건 → 125건 · 6건 증가 (+5.0%)</p>
+        <p>평균 처리 시간 4시간 23분　·　오탐 41건　·　반복 경보 5건</p>
+        <section class="score-overview"><h2>규칙 운영 품질</h2><p>규칙 평균 77.3점　·　채점 10개　·　보류 77개</p>
+        <p>두 기간 공통 9개 규칙 평균　73.2점 → 76.4점</p></section>
+        <h2>플랫폼별 운영 지표</h2>
+        <table class="platform-results"><thead><tr><th>플랫폼</th><th>경보</th><th>종결률</th><th>오탐 비중</th><th>반복 비중</th><th>평균 점수<br>채점 / 발생</th></tr></thead>
+          <tbody><tr><td>Splunk</td><td data-label="경보">154</td><td data-label="종결률">76%</td>
+          <td data-label="오탐 비중">23.1%</td><td data-label="반복 비중">0%</td>
+          <td data-label="평균 점수 · 채점 / 발생">76점<br>6 / 46개</td></tr><tr><td>Elastic</td><td data-label="경보">109</td><td data-label="종결률">80.7%</td>
+          <td data-label="오탐 비중">15.9%</td><td data-label="반복 비중">4.6%</td>
+          <td data-label="평균 점수 · 채점 / 발생">79.2점<br>4 / 41개</td></tr></tbody></table>
+        <h2>규칙별 점수 · 낮은 순 최대 5개</h2>
+        <div class="score-line">
+        <span>Splunk · HexStrike - Tool API Requested Through a Proxy<small>완료 묶음 2개 / 종결 7건</small></span>
+        <i><i style="width:28.571428571428573%"></i></i><b>28.6점</b></div><div class="score-line">
+        <span>Elastic · Cain XSS Echo Marker in Web Logs · 02d84781-b039-59de-a12a-f746c2fbb153<small>완료 묶음 7개 / 종결 11건</small></span>
+        <i><i style="width:63.63636363636363%"></i></i><b>63.6점</b></div><div class="score-line">
+        <span>Splunk · PentAGI - Agent Command Wrapper<small>완료 묶음 12개 / 종결 16건</small></span>
+        <i><i style="width:75%"></i></i><b>75점</b></div><div class="score-line">
+        <span>Elastic · DNS Query for the PentAGI Update Service · 54c4cc35-919a-53c8-85b0-0dba9584867c<small>완료 묶음 4개 / 종결 5건</small></span>
+        <i><i style="width:80%"></i></i><b>80점</b></div><div class="score-line">
+        <span>Splunk · PentAGI - Console API Requested Through a Proxy<small>완료 묶음 10개 / 종결 12건</small></span>
+        <i><i style="width:83.33333333333333%"></i></i><b>83.3점</b></div>
+        <p>채점 보류　종결 5건 미만 77개</p>
+        <h2>개선 우선순위 · 후보 1개 · 검토 대상 5건</h2>
+        <p>상위 5개까지 표시합니다. 개선 기준에 해당하는 오탐 또는 반복 경보 수가 많은 순서입니다. 두 기준에 모두 해당하는 경보는 한 번만 셉니다. 동률이면 충족한 기준 수, 전체 경보 수 순으로 정합니다.</p><article class="priority"><b>1위　Splunk · HexStrike - Tool API Requested Through a Proxy</b>
+        <div>검토 대상 5건 · 탐지 조건 검토 · 28.6점</div>
+        <p>경보 8건 중 반복 0건　·　종결 7건 중 오탐 5건 (오탐 포함 5개 묶음)</p></article>
+        <h2>기간 중 변경한 규칙 · 현재 평가</h2><p>변경 1건　·　개선 신호 0건　·　저하 신호 1건　·　큰 변화 없음 0건　·　보류 0건</p>
+        <h2>집계 기준</h2><p>운영 품질 점수는 처리 완료가 있는 묶음 수를 종결 경보 수로 나눈 백분율입니다. 한 묶음은 최대 1건만 인정합니다. 종결 5건 이상, 종결 경보가 있는 묶음 3개 이상, 전체 경보의 절반 이상 종결된 규칙만 채점합니다. 탐지 정확도나 위협 수준은 측정하지 않습니다.</p><p>오탐 비중은 오탐과 처리 완료로 종결한 경보 중 오탐의 비율입니다. 종결 5건 이상, 오탐 비중 50% 이상이며 3개 이상 묶음에서 오탐이 나오면 탐지 조건 검토를 권합니다. 같은 플랫폼·규칙·대상·분류에서 첫 경보 후 15분 이내에 추가로 발생한 경보가 3건 이상이고 전체의 50% 이상이면 반복 원인 확인을 권합니다. 대상이 없으면 각각 별도로 셉니다.</p>
+        <p>종결률은 전체 경보 중 처리 완료와 오탐의 비율입니다. 준수율은 완료 시각이 유효한 처리 완료 건만 집계합니다.
+        지연 기준 시각은 2026-12-20 08:45:11 KST입니다. 목표 시간은 심각 1시간, 높음 4시간, 보통 24시간, 낮음 72시간, 정보 168시간, 미분류 4시간입니다.</p>
+<footer><p>생성 시각　2026-12-20 01:48:34 KST　·　경보 건수는 플랫폼별로 합산합니다. 한 경보에 여러 분류가 포함될 수 있습니다.</p>
+<p>내부 검토용 · 규칙명과 규칙 ID가 포함될 수 있습니다.</p></footer></main></body></html>

@@ -19,13 +19,14 @@ Writes:
 
 Every output is deterministic, so CI can rebuild and compare. Needs PyYAML.
 """
-import csv
 import json
 import re
 from pathlib import Path
 from urllib.parse import quote
 
 import yaml
+
+import build_feeds
 
 ROOT = Path(__file__).resolve().parent.parent
 WAF = ROOT / "waf"
@@ -40,6 +41,7 @@ AZ_APPGW_MAX_PRIORITY = 100  # Application Gateway custom rule priorities run 1 
 
 def load():
     spec = yaml.safe_load((WAF / "signatures.yaml").read_text())
+    spec["as_of"] = build_feeds.ACTIVE_AS_OF
     ids = [g["id"] for g in spec["groups"]]
     assert len(ids) == len(set(ids)), "duplicate group id"
     for g in spec["groups"]:
@@ -54,12 +56,12 @@ def load():
 
 
 def addresses(as_of):
-    rows = list(csv.DictReader((ROOT / "iocs" / "indicators.csv").open(encoding="utf-8")))
+    rows = build_feeds.load()
     keep, dropped = [], []
     for r in rows:
         if r["type"] not in ("ipv4", "ipv6"):
             continue
-        (dropped if r["review_by"] and r["review_by"] < as_of else keep).append(r)
+        (keep if build_feeds.active_ip(r, as_of) else dropped).append(r)
     seen, out = set(), []
     for r in sorted(keep, key=lambda r: (r["type"], r["value"])):
         if r["value"] in seen:

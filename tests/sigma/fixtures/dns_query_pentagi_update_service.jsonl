@@ -1,0 +1,4 @@
+{"name": "update host", "expected": true, "event": {"QueryName": "update.pentagi.com"}}
+{"name": "support host", "expected": true, "event": {"QueryName": "support.pentagi.com"}}
+{"name": "subdomain", "expected": false, "event": {"QueryName": "test.update.pentagi.com"}}
+{"name": "other host", "expected": false, "event": {"QueryName": "www.pentagi.com"}}

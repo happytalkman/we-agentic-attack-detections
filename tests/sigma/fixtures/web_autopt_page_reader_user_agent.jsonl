@@ -1,0 +1,4 @@
+{"name": "product prefix", "expected": true, "event": {"cs-user-agent": "AutoPT/1.0"}}
+{"name": "short browser", "expected": true, "event": {"cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}}
+{"name": "ordinary browser", "expected": false, "event": {"cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0 Safari/537.36"}}
+{"name": "token after prefix", "expected": false, "event": {"cs-user-agent": "client AutoPT/1.0"}}

@@ -1,0 +1,4 @@
+{"name": "POSIX result", "expected": true, "event": {"TargetFilename": "/tmp/result/run_FSM.jsonl"}}
+{"name": "Windows result", "expected": true, "event": {"TargetFilename": "C:\\test\\result\\run_FSM.jsonl"}}
+{"name": "sibling directory", "expected": false, "event": {"TargetFilename": "/tmp/results/run_FSM.jsonl"}}
+{"name": "different log", "expected": false, "event": {"TargetFilename": "/tmp/result/run.jsonl"}}

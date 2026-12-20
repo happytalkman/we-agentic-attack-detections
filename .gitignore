@@ -6,3 +6,10 @@ venv/
 tools/kqlcheck/bin/
 tools/kqlcheck/obj/
 dist/
+*.sqlite
+*.sqlite-*
+*.sqlite.*.partial
+*.sqlite.backups/
+node_modules/
+tools/desktop/build/
+tools/desktop/app-config.json

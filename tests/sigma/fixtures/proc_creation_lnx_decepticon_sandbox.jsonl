@@ -1,0 +1,7 @@
+{"name": "sandbox module", "expected": true, "event": {"CommandLine": "python -m decepticon_sandbox.web"}}
+{"name": "startup script", "expected": true, "event": {"CommandLine": "python /app/litellm_startup.py"}}
+{"name": "operator name and server marker", "expected": true, "event": {"CommandLine": "sliver-server operator [sample] --name decepticon"}}
+{"name": "server and profile", "expected": true, "event": {"CommandLine": "teamserver server [sample] /opt/havoc/profiles/havoc.yaotl"}}
+{"name": "unrelated operator", "expected": false, "event": {"CommandLine": "sliver-server operator --name test"}}
+{"name": "profile path only", "expected": false, "event": {"CommandLine": "reader /opt/havoc/profiles/havoc.yaotl"}}
+{"name": "similarly named module", "expected": false, "event": {"CommandLine": "python -m sandbox.web"}}

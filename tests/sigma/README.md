@@ -17,6 +17,7 @@ Create `fixtures/<rule file name without .yml>.jsonl`, with one JSON object per 
 - `event` uses the field names the rule uses. For `process_creation` rules those are `Image`, `CommandLine`, `ParentImage`, `ParentCommandLine` and the like.
 - `expected` is `true` when the rule must match the event and `false` when it must not.
 - Every file needs at least one match and one near miss. Near misses are the valuable part: the event that looks close and must stay quiet.
+- The test runner requires a fixture file for every evaluated detection rule, including retired rules.
 - Events are synthetic. No customer data, real user names, internal host names or internal addresses.
 - Keep events self-contained: plain field values, with no references to other tools, products or outside links.
 

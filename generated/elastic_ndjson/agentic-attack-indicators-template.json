@@ -1,0 +1,32 @@
+{
+  "index_patterns": [
+    "aad-indicators-*"
+  ],
+  "template": {
+    "mappings": {
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "threat.indicator.file.hash.md5": {
+          "type": "keyword"
+        },
+        "threat.indicator.file.hash.sha256": {
+          "type": "keyword"
+        },
+        "threat.indicator.ip": {
+          "type": "ip"
+        },
+        "threat.indicator.url.domain": {
+          "type": "keyword"
+        },
+        "threat.indicator.url.full": {
+          "type": "keyword"
+        },
+        "threat.indicator.valid_until": {
+          "type": "date"
+        }
+      }
+    }
+  }
+}

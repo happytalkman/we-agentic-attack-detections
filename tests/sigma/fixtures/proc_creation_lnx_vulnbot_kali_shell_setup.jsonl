@@ -1,0 +1,6 @@
+{"name": "notice creation", "expected": true, "event": {"Image": "/usr/bin/touch", "CommandLine": "touch /etc/legal"}}
+{"name": "notice permissions", "expected": true, "event": {"Image": "/usr/bin/chmod", "CommandLine": "chmod 644 /etc/legal"}}
+{"name": "privileged wrapper", "expected": true, "event": {"Image": "/usr/bin/sudo", "CommandLine": "sudo touch /etc/legal"}}
+{"name": "other permissions", "expected": false, "event": {"Image": "/usr/bin/chmod", "CommandLine": "chmod 640 /etc/legal"}}
+{"name": "similar path", "expected": false, "event": {"Image": "/usr/bin/touch", "CommandLine": "touch /etc/legal.old"}}
+{"name": "wrong executable", "expected": false, "event": {"Image": "/usr/bin/echo", "CommandLine": "echo touch /etc/legal"}}
