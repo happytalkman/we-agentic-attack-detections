@@ -184,7 +184,9 @@ def build_ndjson(converted):
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         print("rules: from tools/build_elastic.py")
-        return mod.build()
+        # The indicator match rule points at the snapshot's index, as in build_elastic.py's main().
+        index, _, _ = mod.build_indicators()
+        return mod.build(index)
     rules = []
     for rule, query, _ in converted:
         severity, risk = LEVEL.get(rule.level.name.lower() if rule.level else "medium", ("medium", 47))
