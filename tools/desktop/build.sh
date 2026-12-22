@@ -35,10 +35,21 @@ bundle="$here/dist/OSS-darwin-$arch/OSS.app"
 # Changing Electron's Info.plist breaks its signature; Apple silicon refuses to run unsigned code, so sign ad hoc.
 codesign --force --deep --sign - "$bundle"
 
-link="$HOME/Desktop/OSS.app"
-if [ -e "$link" ] && [ ! -L "$link" ]; then
-  echo "바탕화면에 OSS.app이 이미 있어 바로가기를 만들지 않았습니다: $link" >&2
-else
-  ln -sfn "$bundle" "$link"
-  echo "바탕화면 바로가기  $link -> $bundle"
+# Put the app itself on the Desktop: a real bundle shows its icon without an alias arrow and opens with a double-click.
+# Replace only an earlier link or an OSS.app this script built (same bundle id); leave anything else alone.
+target="$HOME/Desktop/OSS.app"
+built_here() {
+  [ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$1/Contents/Info.plist" 2>/dev/null)" = "com.weagentic.oss-dashboard" ]
+}
+if [ -L "$target" ] || { [ -d "$target" ] && built_here "$target"; }; then
+  rm -rf "$target"
 fi
+if [ -e "$target" ]; then
+  echo "바탕화면에 다른 OSS.app이 있어 설치하지 않았습니다: $target (빌드 결과: $bundle)" >&2
+  exit 1
+fi
+mv "$bundle" "$target"
+rm -rf "$here/dist"
+# Tell Launch Services about the new bundle so Finder shows the new icon right away.
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$target" || true
+echo "바탕화면 앱  $target"

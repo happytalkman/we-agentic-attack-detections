@@ -14,43 +14,40 @@ const ICONSET={
   "icon_512x512.png":512,"icon_512x512@2x.png":1024,
 };
 
-// Runs in the page. Follows the macOS icon grid: an 824 px rounded square centred on a 1024 px canvas.
+// Runs in the page. Large sizes follow the macOS icon grid (an 824 px rounded square on a 1024 px canvas).
+// Small sizes fill more of the canvas and drop the shadow, so the letters keep enough pixels to read at 16-32 px.
+// White on the dashboard's violet is about 6:1 contrast and stays distinct from navy icons beside it on the Desktop.
 function draw(px){
+  const small=px<=64;
   const c=document.createElement("canvas");
   c.width=c.height=px;
   const g=c.getContext("2d");
   g.scale(px/1024,px/1024);
-  const x=100, size=824, r=185;
+  const x=small?40:100, size=1024-2*x, r=size*0.225;
   g.save();
-  g.shadowColor="rgba(0,0,0,0.35)"; g.shadowBlur=28; g.shadowOffsetY=12;
+  if(!small){g.shadowColor="rgba(0,0,0,0.30)"; g.shadowBlur=24; g.shadowOffsetY=10;}
   g.beginPath(); g.roundRect(x,x,size,size,r);
   const bg=g.createLinearGradient(0,x,0,x+size);
-  bg.addColorStop(0,"#2563eb"); bg.addColorStop(1,"#0b1f4d");
+  bg.addColorStop(0,"#6d5ef5"); bg.addColorStop(1,"#4331c9");
   g.fillStyle=bg; g.fill();
   g.restore();
-  g.save();
-  g.beginPath(); g.roundRect(x,x,size,size,r); g.clip();
-  const shine=g.createLinearGradient(0,x,0,x+size*0.55);
-  shine.addColorStop(0,"rgba(255,255,255,0.18)"); shine.addColorStop(1,"rgba(255,255,255,0)");
-  g.fillStyle=shine; g.fillRect(x,x,size,size*0.55);
-  g.restore();
-  let font=360;
-  g.font="800 "+font+"px system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif";
-  const width=g.measureText("OSS").width;
-  font=Math.min(font,font*640/width);
-  g.font="800 "+font+"px system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif";
+  const family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif";
+  g.letterSpacing=small?"0px":"-12px";
+  let font=400;
+  g.font="900 "+font+"px "+family;
+  font=font*(size*0.80)/g.measureText("OSS").width;
+  g.font="900 "+font+"px "+family;
   const m=g.measureText("OSS");
-  const top=m.actualBoundingBoxAscent, bottom=m.actualBoundingBoxDescent;
   g.textAlign="center"; g.textBaseline="alphabetic";
   g.fillStyle="#ffffff";
-  g.shadowColor="rgba(0,0,0,0.25)"; g.shadowBlur=10; g.shadowOffsetY=6;
-  g.fillText("OSS",512,512+(top-bottom)/2);
+  g.fillText("OSS",512,512+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
   return c.toDataURL("image/png");
 }
 
 app.dock?.hide();
 app.whenReady().then(async()=>{
   const win=new BrowserWindow({show:false});
+  fs.rmSync(path.join(out,"OSS.iconset"),{recursive:true,force:true});
   await win.loadURL("data:text/html,<!DOCTYPE html><html><body></body></html>");
   const set=path.join(out,"OSS.iconset");
   fs.mkdirSync(set,{recursive:true});
