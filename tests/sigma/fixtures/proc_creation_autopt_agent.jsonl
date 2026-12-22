@@ -1,0 +1,4 @@
+{"name": "legacy switches", "expected": true, "event": {"CommandLine": "main.py --name demo --ip_addr [sample]"}}
+{"name": "benchmark switches", "expected": true, "event": {"CommandLine": "autopt --benchmark-name demo --ip-addr [sample]"}}
+{"name": "only name", "expected": false, "event": {"CommandLine": "main.py --name demo"}}
+{"name": "other benchmark tool", "expected": false, "event": {"CommandLine": "runner --benchmark-name demo --ip-addr [sample]"}}

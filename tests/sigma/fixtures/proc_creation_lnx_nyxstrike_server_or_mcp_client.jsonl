@@ -1,0 +1,7 @@
+{"name": "server module", "expected": true, "event": {"CommandLine": "python /opt/nyxstrike_server.py"}}
+{"name": "client module", "expected": true, "event": {"CommandLine": "python /opt/nyxstrike_mcp.py"}}
+{"name": "child of server", "expected": true, "event": {"CommandLine": "worker", "ParentCommandLine": "python /opt/nyxstrike_server.py"}}
+{"name": "client as parent only", "expected": false, "event": {"CommandLine": "worker", "ParentCommandLine": "python /opt/nyxstrike_mcp.py"}}
+{"name": "similar module name", "expected": false, "event": {"CommandLine": "python nyxstrike_server_test.py"}}
+{"name": "launcher", "expected": true, "event": {"CommandLine": "sh /opt/nyxstrike.sh"}}
+{"name": "environment path", "expected": true, "event": {"CommandLine": "/opt/nyxstrike-env/bin/python worker.py"}}

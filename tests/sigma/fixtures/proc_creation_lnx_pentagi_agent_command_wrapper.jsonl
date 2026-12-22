@@ -1,0 +1,4 @@
+{"name": "all three wrapper markers", "expected": true, "event": {"CommandLine": "trap \"\" HUP [sample] /proc/self/oom_score_adj [sample] exec sh -c \"$0\""}}
+{"name": "missing trap", "expected": false, "event": {"CommandLine": "/proc/self/oom_score_adj [sample] exec sh -c \"$0\""}}
+{"name": "missing score adjustment", "expected": false, "event": {"CommandLine": "trap \"\" HUP [sample] exec sh -c \"$0\""}}
+{"name": "missing shell wrapper", "expected": false, "event": {"CommandLine": "trap \"\" HUP [sample] /proc/self/oom_score_adj"}}

@@ -184,7 +184,9 @@ def build_ndjson(converted):
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         print("rules: from tools/build_elastic.py")
-        return mod.build()
+        # The indicator match rule points at the snapshot's index, as in build_elastic.py's main().
+        index, _, _ = mod.build_indicators()
+        return mod.build(index)
     rules = []
     for rule, query, _ in converted:
         severity, risk = LEVEL.get(rule.level.name.lower() if rule.level else "medium", ("medium", 47))
@@ -347,13 +349,23 @@ def main():
     iocs = ROOT / "generated" / "elastic_ndjson" / "agentic-attack-indicators.ndjson"
     tm = [r for r in imported if r.get("type") == "threat_match"]
     if tm and iocs.exists():
-        res = es.call("POST", f"/{tm[0]['threat_index'][0]}/_bulk?refresh=true", raw=iocs.read_bytes(),
-                      ctype="application/x-ndjson")
-        if res.get("errors"):
-            fail(f"indicator bulk: {[it['create'].get('error') for it in res['items'] if 'error' in it['create']][:3]}")
-        docs_in = [json.loads(line) for line in iocs.read_text(encoding="utf-8").splitlines()[1::2]]
-        ip = next(d["threat.indicator.ip"] for d in docs_in if d.get("threat.indicator.type") == "ipv4-addr")
-        print(f"indicators: {len(docs_in)} loaded into {tm[0]['threat_index'][0]}, test event to {ip}")
+        index = tm[0]["threat_index"][0]
+        template = iocs.with_name("agentic-attack-indicators-template.json")
+        es.call("PUT", "/_index_template/aad-indicators", json.loads(template.read_bytes()))
+        lines = iocs.read_bytes().splitlines()
+        if any(json.loads(line)["index"]["_index"] != index for line in lines[::2]):
+            raise RuntimeError("indicator snapshot does not match the imported rule")
+        docs_in = [json.loads(line) for line in lines[1::2]]
+        for attempt in (1, 2):
+            res = es.call("POST", "/_bulk?refresh=true", raw=iocs.read_bytes(), ctype="application/x-ndjson")
+            if res.get("errors"):
+                raise RuntimeError(f"indicator bulk: {[it['index']['error'] for it in res['items'] if 'error' in it['index']][:3]}")
+            count = es.call("GET", f"/{index}/_count")["count"]
+            if count != len(docs_in):
+                fail(f"indicator load {attempt}: expected {len(docs_in)} documents, got {count}")
+        ip = next(d["threat.indicator.ip"] for d in docs_in if d["threat.indicator.type"] == "ipv4-addr"
+                  and d.get("threat.indicator.valid_until", "9999") > stamp)
+        print(f"indicators: {len(docs_in)} loaded twice into {index}, test event to {ip}")
         extra_docs.append({"@timestamp": stamp, "event.ingested": stamp, "event.category": "network",
                            "labels.aad_case": f"{run}-ioc", "source.ip": "10.20.30.40", "destination.ip": ip})
         extra_expect[tm[0]["rule_id"]] = tm[0]["name"]

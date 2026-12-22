@@ -1,0 +1,10 @@
+{"name": "quoted provider", "expected": true, "event": {"CommandLine": "worker model_provider=\"cairn\""}}
+{"name": "provider endpoint setting", "expected": true, "event": {"CommandLine": "worker model_providers.cairn.base_url"}}
+{"name": "provider argument", "expected": true, "event": {"CommandLine": "worker --provider cairn"}}
+{"name": "temporary worker state", "expected": true, "event": {"CommandLine": "reader /tmp/cairn-pi/state"}}
+{"name": "prompt path", "expected": true, "event": {"CommandLine": "reader /tmp/cairn-prompts/task.txt"}}
+{"name": "dispatcher arguments", "expected": true, "event": {"CommandLine": "cairn dispatch --config sample.json"}}
+{"name": "dispatcher name", "expected": true, "event": {"CommandLine": "logger cairn-dispatch-test"}}
+{"name": "worker container name", "expected": true, "event": {"CommandLine": "logger cairn-worker-container"}}
+{"name": "unrelated provider", "expected": false, "event": {"CommandLine": "worker --provider local"}}
+{"name": "ordinary config", "expected": false, "event": {"CommandLine": "cairn config show"}}

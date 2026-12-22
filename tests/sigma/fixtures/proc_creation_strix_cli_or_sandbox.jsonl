@@ -1,0 +1,7 @@
+{"name": "resume argument", "expected": true, "event": {"CommandLine": "strix --resume demo"}}
+{"name": "package in build log", "expected": true, "event": {"CommandLine": "[sample] pip install strix-agent"}}
+{"name": "image reference", "expected": true, "event": {"CommandLine": "image usestrix/strix-sandbox"}}
+{"name": "companion flag markers", "expected": true, "event": {"CommandLine": "caido-cli [sample] --allow-guests"}}
+{"name": "unrelated CLI", "expected": false, "event": {"CommandLine": "mystrix --resume demo"}}
+{"name": "different package", "expected": false, "event": {"CommandLine": "[sample] pip install strix-tools"}}
+{"name": "other client options", "expected": false, "event": {"CommandLine": "caido-cli --help"}}

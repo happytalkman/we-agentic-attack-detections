@@ -24,6 +24,14 @@ jobs:
         run: python3 -m unittest discover -s tests/feeds -p 'test_*.py' -v
       - name: Test the Elastic regex and case rewrites
         run: python3 -m unittest discover -s tests/elastic -p 'test_*.py' -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Check the dashboard, SQLite history and SIEM file imports
+        run: |
+          python tools/build_dashboard.py --check
+          node --check tools/dashboard/app.js
+          node --test tests/dashboard/*.test.cjs
       - name: Test the pipeline checks
         run: python3 -m unittest discover -s tests/pipeline -p 'test_*.py' -v
       - name: Validate rules, queries and feeds

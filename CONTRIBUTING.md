@@ -44,6 +44,14 @@ python3 tests/waf/run_tests.py         # every WAF signature on Cloudflare, AWS 
 
 CI runs the same checks on every pull request.
 
+## Refreshing indicators for a release
+
+Run `python3 tools/refresh_indicators.py` before tagging. The command advances `iocs/as-of.txt` to the current UTC day and runs the feed, WAF, Elastic, Sentinel, Splunk, ATT&CK and offline dashboard builders. To prepare a specific snapshot, use `--as-of YYYY-MM-DD`. The date cannot move backwards. Review the diff and commit the snapshot date, `iocs/stix-versions.csv` and the regenerated files together. If a builder fails, fix the error and rerun the command before committing.
+
+- `python3 tools/refresh_indicators.py --check` checks for IPs that have passed their review day since the snapshot. Release asset uploads stop if this check fails.
+- `python3 tools/build_feeds.py --check` compares the generated feeds with the working tree without rewriting them. Ordinary builds reuse the committed date.
+- Keep the generated STIX version history across releases, including rows for withdrawn IDs. Rebuilding from the same inputs preserves the bundle ID and object timestamps. A second edit on one day advances the object's version by one millisecond.
+
 ## Rules for content
 
 **Indicators** go in `iocs/indicators.csv`, the single source for every feed.
@@ -68,7 +76,7 @@ CI runs the same checks on every pull request.
 **Sigma**
 - One behavior per rule, with `falsepositives` filled in honestly.
 - Keep a rule's file path stable: its ID is derived from the path.
-- Test events are welcome: a match and a near miss in `tests/sigma/fixtures/`, in the format described in [tests/sigma/README.md](tests/sigma/README.md).
+- Include a match and a near miss for each detection rule in `tests/sigma/fixtures/`, in the format described in [tests/sigma/README.md](tests/sigma/README.md).
 
 **ATT&CK**: every rule names at least one technique from the release pinned in `tools/attack-enterprise.json`, and CI fails one that names none or a retired one. Pick the technique for what the rule sees, not for everything the framework can do.
 - Sigma: `attack.<tactic>` and `attack.tNNNN` tags.

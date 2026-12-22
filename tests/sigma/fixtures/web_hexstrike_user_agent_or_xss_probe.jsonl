@@ -1,0 +1,6 @@
+{"name": "embedded HTTP agent", "expected": true, "event": {"cs-user-agent": "client HexStrike-HTTP-Framework/1.0"}}
+{"name": "browser agent", "expected": true, "event": {"cs-user-agent": "HexStrike-BrowserAgent/2"}}
+{"name": "compatibility string", "expected": true, "event": {"cs-user-agent": "Mozilla/5.0 (Compatible Exploit)"}}
+{"name": "query marker", "expected": true, "event": {"cs-uri-query": "q=hexstrikeXSSTest123"}}
+{"name": "ordinary browser", "expected": false, "event": {"cs-user-agent": "Mozilla/5.0 (Compatible Browser)"}}
+{"name": "shorter marker", "expected": false, "event": {"cs-uri-query": "q=hexstrikeXSSTest12"}}

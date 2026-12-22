@@ -1,0 +1,5 @@
+{"name": "prompt in worker directory", "expected": true, "event": {"TargetFilename": "/tmp/cairn-prompts/task.txt"}}
+{"name": "worker state", "expected": true, "event": {"TargetFilename": "/tmp/cairn-pi/session.json"}}
+{"name": "skill in user profile", "expected": true, "event": {"TargetFilename": "/home/test/skills/tsec-actions/SKILL.md"}}
+{"name": "similarly named archive", "expected": false, "event": {"TargetFilename": "/tmp/cairn-prompts-old/task.txt"}}
+{"name": "unrelated skill", "expected": false, "event": {"TargetFilename": "/home/test/skills/report/SKILL.md"}}

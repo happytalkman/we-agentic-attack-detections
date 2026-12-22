@@ -1,0 +1,6 @@
+{"name": "collection folder", "expected": true, "event": {"TargetFilename": "/home/test/.hermes/loot/demo.txt"}}
+{"name": "prefill file", "expected": true, "event": {"TargetFilename": "/home/test/.hermes/prefill.json"}}
+{"name": "working directory", "expected": true, "event": {"TargetFilename": "/opt/gh0st/sample.log"}}
+{"name": "unexpected binary", "expected": true, "event": {"TargetFilename": "/usr/sbin/systemd-logind"}}
+{"name": "sibling folder", "expected": false, "event": {"TargetFilename": "/home/test/.hermes/loot-old/demo.txt"}}
+{"name": "regular binary location", "expected": false, "event": {"TargetFilename": "/usr/lib/systemd/systemd-logind"}}

@@ -1,0 +1,4 @@
+{"name": "tool path", "expected": true, "event": {"c-uri": "https://lab.invalid:8888/api/tools/demo"}}
+{"name": "command path", "expected": true, "event": {"c-uri": "https://lab.invalid:8888/api/command"}}
+{"name": "other service port", "expected": false, "event": {"c-uri": "https://lab.invalid:8080/api/tools/demo"}}
+{"name": "unrelated endpoint", "expected": false, "event": {"c-uri": "https://lab.invalid:8888/api/status"}}

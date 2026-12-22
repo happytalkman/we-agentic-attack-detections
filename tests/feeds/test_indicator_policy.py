@@ -4,18 +4,22 @@
 Run:
     python3 -m unittest discover -s tests/feeds -p 'test_*.py' -v
 """
+import datetime as dt
 import importlib.util
 import json
 import re
 import tempfile
 import base64
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 module_spec = importlib.util.spec_from_file_location("build_feeds", ROOT / "tools" / "build_feeds.py")
 feeds = importlib.util.module_from_spec(module_spec)
 module_spec.loader.exec_module(feeds)
+import refresh_indicators
+import build_waf
 
 
 def record(value, confidence="medium", review_by="2027-04-01", *,
@@ -33,8 +37,13 @@ class ActiveIndicatorTests(unittest.TestCase):
         self.tempdir = tempfile.TemporaryDirectory()
         self.original_root = feeds.ROOT
         feeds.ROOT = Path(self.tempdir.name)
+        (feeds.ROOT / "iocs").mkdir()
+        (feeds.ROOT / "iocs" / "stix-versions.csv").write_text("id,sha256,created,modified\n")
+        self.original_date = feeds.ACTIVE_AS_OF
+        feeds.ACTIVE_AS_OF = "2026-12-19"
 
     def tearDown(self):
+        feeds.ACTIVE_AS_OF = self.original_date
         feeds.ROOT = self.original_root
         self.tempdir.cleanup()
 
@@ -171,13 +180,65 @@ class ActiveIndicatorTests(unittest.TestCase):
                and "valid_until" in o and o["valid_until"] <= o["valid_from"]]
         self.assertEqual(bad, [], "STIX 2.1 indicators need valid_until later than valid_from")
 
+    def test_check_mode_reports_stale_output_without_overwriting_it(self):
+        path = feeds.ROOT / "feeds" / "ipv4.txt"
+        feeds.write(path, "example\n")
+        with patch.object(feeds, "CHECK_ONLY", True):
+            feeds.write(path, "example\n")
+            with self.assertRaisesRegex(SystemExit, "ipv4.txt is stale"):
+                feeds.write(path, "replacement\n")
+            self.assertEqual(path.read_text(), "example\n")
+            with self.assertRaisesRegex(SystemExit, "missing.txt is stale"):
+                feeds.write(path.with_name("missing.txt"), "replacement\n")
+            self.assertFalse(path.with_name("missing.txt").exists())
+
     def test_release_snapshot_matches_waf_cutoff(self):
-        signatures = (self.original_root / "waf" / "signatures.yaml").read_text(
-            encoding="utf-8"
-        )
-        match = re.search(r'^as_of:\s*["\x27]?(\d{4}-\d{2}-\d{2})', signatures, re.M)
-        self.assertIsNotNone(match)
-        self.assertEqual(feeds.ACTIVE_AS_OF, match.group(1))
+        self.assertEqual(build_waf.load()["as_of"], self.original_date)
+        self.assertEqual(self.original_date, refresh_indicators.CUTOFF.read_text().strip())
+
+    def test_release_freshness_crosses_review_day(self):
+        check = refresh_indicators.check_freshness
+        start = dt.date(2026, 12, 19)
+        last = dt.date(2026, 12, 20)
+        after = dt.date(2026, 12, 21)
+        excluded = [record("192.0.2.3", review_by="2026-12-18"),
+                    record("192.0.2.4", review_by=""),
+                    record("test.invalid", kind="domain", review_by=str(start))]
+        check(excluded, start, after)
+        for row in (record("192.0.2.1", review_by=str(last)),
+                    record("2001:db8::1", kind="ipv6", review_by=str(last))):
+            check([row], start, last)
+            with self.assertRaisesRegex(ValueError, "expired"):
+                check([row], start, after)
+            with self.assertRaisesRegex(ValueError, "backwards"):
+                check([row], after, start)
+
+    def test_versioning_is_repeatable_and_only_changes_edited_objects(self):
+        rows = [record("192.0.2.1"), record("192.0.2.2")]
+        def build():
+            feeds.stix(rows)
+            return self.output("feeds/stix2.1-bundle.json")
+        def indicators(bundle):
+            return [o for o in json.loads(bundle)["objects"] if o["type"] == "indicator"]
+
+        first = build()
+        ledger = self.output("iocs/stix-versions.csv")
+        feeds.ACTIVE_AS_OF = "2026-12-20"
+        self.assertEqual(first, build())
+        self.assertEqual(ledger, self.output("iocs/stix-versions.csv"))
+        before, other = indicators(first)
+        rows[0]["context"] = "correction"
+        edit, same = indicators(build())
+        self.assertEqual(same, other)
+        self.assertEqual(edit["created"], before["created"])
+        self.assertEqual(edit["id"], before["id"])
+        self.assertEqual(edit["modified"], "2026-12-20T00:00:00.000Z")
+        rows[0]["confidence"] = "high"
+        latest = build()
+        self.assertEqual(indicators(latest)[0]["modified"], "2026-12-20T00:00:00.001Z")
+        self.assertEqual(latest, build())
+        feeds.stix(rows[1:])
+        self.assertEqual(latest, build())
 
 
 if __name__ == "__main__":

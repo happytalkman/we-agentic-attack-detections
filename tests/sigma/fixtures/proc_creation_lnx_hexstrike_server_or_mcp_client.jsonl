@@ -1,0 +1,5 @@
+{"name": "server module", "expected": true, "event": {"CommandLine": "python /opt/hexstrike_server.py"}}
+{"name": "client module", "expected": true, "event": {"CommandLine": "python /opt/hexstrike_mcp.py"}}
+{"name": "child of server", "expected": true, "event": {"CommandLine": "worker", "ParentCommandLine": "python /opt/hexstrike_server.py"}}
+{"name": "client as parent only", "expected": false, "event": {"CommandLine": "worker", "ParentCommandLine": "python /opt/hexstrike_mcp.py"}}
+{"name": "similar module name", "expected": false, "event": {"CommandLine": "python hexstrike_server_test.py"}}

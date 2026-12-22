@@ -1,0 +1,18 @@
+{
+  "name": "oss-dashboard",
+  "productName": "OSS",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WeAgentic 통합 탐지 대시보드를 로컬 SQLite 모드로 띄우는 데스크톱 앱",
+  "main": "main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron make-icon.js build",
+    "build": "bash build.sh"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2"
+  }
+}

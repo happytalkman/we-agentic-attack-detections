@@ -1,0 +1,5 @@
+{"name": "product prefix", "expected": true, "event": {"cs-user-agent": "NyxStrike/1.0"}}
+{"name": "security client", "expected": true, "event": {"cs-user-agent": "Security-HTTP-Framework/1.0"}}
+{"name": "query marker", "expected": true, "event": {"cs-uri-query": "q=StingXSS_sample"}}
+{"name": "prefix appears in middle only", "expected": false, "event": {"cs-user-agent": "client NyxStrike/1.0"}}
+{"name": "similar query text", "expected": false, "event": {"cs-uri-query": "q=StingXSS"}}

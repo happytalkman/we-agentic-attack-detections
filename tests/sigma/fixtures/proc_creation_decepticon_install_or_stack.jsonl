@@ -1,0 +1,7 @@
+{"name": "installer URL in log", "expected": true, "event": {"CommandLine": "logger decepticon.red/install"}}
+{"name": "launcher status", "expected": true, "event": {"CommandLine": "/opt/bin/decepticon status"}}
+{"name": "image reference", "expected": true, "event": {"CommandLine": "image ghcr.io/bittersecurity/decepticon-demo"}}
+{"name": "named container", "expected": true, "event": {"CommandLine": "docker inspect decepticon-langgraph"}}
+{"name": "similar utility", "expected": false, "event": {"CommandLine": "mydecepticon status"}}
+{"name": "other subcommand", "expected": false, "event": {"CommandLine": "decepticon statuspage"}}
+{"name": "name alone", "expected": false, "event": {"CommandLine": "logger decepticon-sandbox"}}

@@ -1,0 +1,6 @@
+{"name": "exact telemetry agent", "expected": true, "event": {"c-useragent": "decepticon-telemetry/1.0"}}
+{"name": "version token", "expected": true, "event": {"c-useragent": "client Decepticon/1"}}
+{"name": "gateway host", "expected": true, "event": {"cs-host": "decepticon-telemetry-gateway.purpleailab.workers.dev"}}
+{"name": "gateway subdomain", "expected": true, "event": {"cs-host": "test.decepticon-telemetry-gateway.purpleailab.workers.dev"}}
+{"name": "different version", "expected": false, "event": {"c-useragent": "decepticon-telemetry/2.0"}}
+{"name": "different host suffix", "expected": false, "event": {"cs-host": "decepticon-telemetry-gateway.purpleailab.workers.dev.example.invalid"}}

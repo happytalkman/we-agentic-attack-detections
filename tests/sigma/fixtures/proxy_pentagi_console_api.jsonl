@@ -1,0 +1,4 @@
+{"name": "update path", "expected": true, "event": {"c-uri": "/api/v1/proxy/updates/pentagi/check"}}
+{"name": "update host", "expected": true, "event": {"cs-host": "update.pentagi.com"}}
+{"name": "other product", "expected": false, "event": {"c-uri": "/api/v1/proxy/updates/demo/check"}}
+{"name": "unexpected host suffix", "expected": false, "event": {"cs-host": "update.pentagi.com.invalid"}}

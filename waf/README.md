@@ -125,7 +125,7 @@ python3 tools/build_waf.py        # after changing signatures.yaml or iocs/indic
 python3 tests/waf/run_tests.py    # offline checks for every platform
 ```
 
-`as_of` in `signatures.yaml` sets the date used to drop expired addresses. Bump it with each release. Redeploy after each release. The Cloudflare list, the AWS IP sets and the Azure address rules are replaced as a whole.
+`iocs/as-of.txt` sets the shared date for IP expiry. Run `python3 tools/refresh_indicators.py` from the repository root before each release. Redeploy after each release. The Cloudflare list, the AWS IP sets and the Azure address rules are replaced as a whole.
 
 ## How the rules are checked
 

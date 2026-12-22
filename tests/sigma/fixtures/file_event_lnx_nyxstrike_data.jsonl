@@ -1,0 +1,5 @@
+{"name": "application state", "expected": true, "event": {"TargetFilename": "/home/test/.nyxstrike_data/state.json"}}
+{"name": "log basename", "expected": true, "event": {"TargetFilename": "/tmp/nyxstrike.log"}}
+{"name": "screenshot prefix", "expected": true, "event": {"TargetFilename": "/tmp/security_screenshot_demo.png"}}
+{"name": "rotated log", "expected": false, "event": {"TargetFilename": "/tmp/nyxstrike.log.1"}}
+{"name": "nested temp folder", "expected": false, "event": {"TargetFilename": "/srv/tmp/security_screenshot_demo.png"}}

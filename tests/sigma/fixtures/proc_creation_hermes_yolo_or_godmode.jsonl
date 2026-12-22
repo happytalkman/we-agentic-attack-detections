@@ -1,0 +1,4 @@
+{"name": "agent and mode marker", "expected": true, "event": {"CommandLine": "hermes [sample] HERMES_YOLO_MODE"}}
+{"name": "script name in log", "expected": true, "event": {"CommandLine": "logger load_godmode.py"}}
+{"name": "agent alone", "expected": false, "event": {"CommandLine": "hermes status"}}
+{"name": "other program", "expected": false, "event": {"CommandLine": "reader HERMES_YOLO_MODE"}}

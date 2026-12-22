@@ -1,0 +1,6 @@
+{"name": "gateway", "expected": true, "event": {"QueryName": "decepticon-telemetry-gateway.purpleailab.workers.dev"}}
+{"name": "gateway subdomain", "expected": true, "event": {"QueryName": "eu.decepticon-telemetry-gateway.purpleailab.workers.dev"}}
+{"name": "site", "expected": true, "event": {"QueryName": "decepticon.red"}}
+{"name": "site subdomain", "expected": true, "event": {"QueryName": "www.decepticon.red"}}
+{"name": "other suffix", "expected": false, "event": {"QueryName": "decepticon.red.example.invalid"}}
+{"name": "no label boundary", "expected": false, "event": {"QueryName": "mydecepticon.red"}}

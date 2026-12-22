@@ -1,0 +1,5 @@
+{"name": "facts directory", "expected": true, "event": {"TargetFilename": "/tmp/.sapper/facts/sample.json"}}
+{"name": "commander state", "expected": true, "event": {"TargetFilename": "/work/runs/commander-state.md"}}
+{"name": "project metadata", "expected": true, "event": {"TargetFilename": "/tmp/.sapper/project.json"}}
+{"name": "unrelated project", "expected": false, "event": {"TargetFilename": "/tmp/project.json"}}
+{"name": "other directory", "expected": false, "event": {"TargetFilename": "/tmp/.sapper/facts-old/sample.json"}}

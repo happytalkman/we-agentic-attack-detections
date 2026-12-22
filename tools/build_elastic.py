@@ -16,13 +16,18 @@ Writes:
         file it came from. Import: Security > Rules > Import, or POST /api/detection_engine/rules/_import.
     generated/elastic_ndjson/agentic-attack-indicators.ndjson
         The medium and high confidence addresses, domains, URLs and file hashes as ECS threat.indicator documents,
-        in _bulk format for the data stream INDICATORS. The indicator match rule in the rules file reads them.
+        in _bulk format for the snapshot index referenced by the indicator match rule.
+    generated/elastic_ndjson/agentic-attack-indicators-template.json
+        Index template for the snapshot indices. Install it before loading the first snapshot.
 
 The index patterns are one setting: INDEX below, ECS defaults. Output is deterministic: the same commit gives the
 same bytes.
 """
 import argparse
 import copy
+import datetime as dt
+import hashlib
+import ipaddress
 import json
 import re
 import sys
@@ -48,8 +53,9 @@ REPO = "https://github.com/ThreatDefence/agentic-attack-detections"
 
 # Where the data lands: ECS defaults, plus the beats' own indices.
 INDEX = ["logs-*", "filebeat-*", "winlogbeat-*", "packetbeat-*"]
-# The indicators go to a data stream under logs-ti_*, the threat index Elastic Security reads by default.
-INDICATORS = "logs-ti_agentic_attacks-default"
+# A regular index outside logs-* supports repeatable bulk writes and keeps indicators out of event searches.
+IOC_PREFIX = "aad-indicators-"
+TEMPLATE = OUT / "agentic-attack-indicators-template.json"
 TAGS = ["Agentic Attack Detections"]
 
 # Kibana's severity values and default risk scores. Kibana accepts low, medium, high and critical only.
@@ -204,13 +210,23 @@ def indicator_docs():
         }
         if r.get("actor"):
             doc["threat.group.name"] = r["actor"]
-        if r.get("review_by"):
-            doc["threat.indicator.modified"] = f"{r['review_by']}T00:00:00Z"
-        yield doc
+        if r["type"] in ("ipv4", "ipv6") and r.get("review_by"):
+            # The feed policy includes the entire review day, UTC.
+            until = dt.date.fromisoformat(r["review_by"]) + dt.timedelta(days=1)
+            doc["threat.indicator.valid_until"] = f"{until}T00:00:00Z"
+        if field == "threat.indicator.ip":
+            # Exact matches and the ip mapping need individual addresses, including both range endpoints.
+            network = ipaddress.ip_network(r["value"], strict=False)
+            if network.num_addresses > 256:
+                raise ValueError(f"indicator range too large to expand: {network}")
+            for address in network:
+                yield {**doc, field: str(address)}
+        else:
+            yield doc
 
 
-def indicator_rule():
-    """One indicator match rule over INDEX against the indicators in INDICATORS."""
+def indicator_rule(index):
+    """One indicator match rule over INDEX against one immutable indicator snapshot."""
     sources = sorted({src for src, _ in IOC_MAPPING})
     return {
         "rule_id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{REPO}/indicator-match")),
@@ -218,7 +234,7 @@ def indicator_rule():
         "description": ("An event carries an address, domain, URL or file hash that public reporting ties to an agentic "
                         "attack framework (iocs/indicators.csv, medium and high confidence, addresses not past their "
                         "review date). Load generated/elastic_ndjson/agentic-attack-indicators.ndjson into "
-                        f"{INDICATORS} first. Addresses from cloud and VPS providers are reassigned: check the "
+                        f"{index} first. Addresses from cloud and VPS providers are reassigned: check the "
                         "indicator's description and date before acting."),
         "severity": "high",
         "risk_score": 73,
@@ -233,8 +249,8 @@ def indicator_rule():
         "language": "kuery",
         "index": INDEX,
         "query": " or ".join(f"{f}:*" for f in sources),
-        "threat_index": [INDICATORS],
-        "threat_query": "@timestamp >= \"now-3650d\"",
+        "threat_index": [index],
+        "threat_query": "not threat.indicator.valid_until:* or threat.indicator.valid_until > now",
         "threat_language": "kuery",
         "threat_indicator_path": "threat.indicator",
         "threat_mapping": [{"entries": [{"field": src, "type": "mapping", "value": dst}]} for src, dst in IOC_MAPPING],
@@ -246,11 +262,11 @@ def indicator_rule():
     }
 
 
-def build():
+def build(index):
     hand = list(from_toml())
     # A hand-written rule replaces the Sigma rule of the same name (it reads the integration's own data stream).
     names = {r["name"] for r in hand}
-    rules = sorted([*(r for r in from_sigma() if r["name"] not in names), *hand, indicator_rule()],
+    rules = sorted([*(r for r in from_sigma() if r["name"] not in names), *hand, indicator_rule(index)],
                    key=lambda r: r["rule_id"])
     rules = [{k: v for k, v in r.items() if k != "threat" or v} for r in rules]
     ids = [r["rule_id"] for r in rules]
@@ -262,16 +278,40 @@ def build():
     return "".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n" for r in rules).encode("utf-8")
 
 
+def indicator_template():
+    fields = {"@timestamp": {"type": "date"}, "threat.indicator.valid_until": {"type": "date"}}
+    for _, field in IOC_FIELDS.values():
+        fields[field] = {"type": "ip" if field == "threat.indicator.ip" else "keyword"}
+    return {"index_patterns": [IOC_PREFIX + "*"], "template": {"mappings": {"properties": fields}}}
+
+
 def build_indicators():
-    return "".join(json.dumps({"create": {}}) + "\n" + json.dumps(d, sort_keys=True, ensure_ascii=False) + "\n"
-                   for d in indicator_docs()).encode("utf-8")
+    # Bind the matching rule to the exact data and mapping. Replaying a snapshot overwrites the
+    # same IDs. A withdrawal, confidence downgrade or mapping change creates a different index.
+    documents = {}
+    for doc in indicator_docs():
+        field = next(field for _, field in IOC_FIELDS.values() if field in doc)
+        key = str(uuid.uuid5(uuid.NAMESPACE_URL, field + "/" + doc[field]))
+        if key in documents:
+            raise ValueError(f"overlapping indicators for {field}: {doc[field]}")
+        documents[key] = json.dumps(doc, sort_keys=True, ensure_ascii=False)
+    if not documents:
+        raise ValueError("empty indicator snapshot")
+    template = json.dumps(indicator_template(), indent=2, sort_keys=True) + "\n"
+    content = template + "\n".join(documents.values())
+    index = IOC_PREFIX + hashlib.sha256(content.encode()).hexdigest()[:24]
+    lines = []
+    for key, source in documents.items():
+        lines.extend([json.dumps({"index": {"_index": index, "_id": key}}), source])
+    return index, ("\n".join(lines) + "\n").encode(), template.encode()
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="fail if the committed files differ from a fresh build")
     args = ap.parse_args()
-    files = {RULES: build(), IOCS: build_indicators()}
+    index, indicators, template = build_indicators()
+    files = {RULES: build(index), IOCS: indicators, TEMPLATE: template}
     counts = f"{files[RULES].count(b'\n')} rules, {files[IOCS].count(b'\n') // 2} indicators"
     if args.check:
         stale = [p for p, data in files.items() if not p.exists() or p.read_bytes() != data]

@@ -13,12 +13,14 @@ Writes:
     agentic-attack-detections-yara.zip           the YARA rules, one file per framework
     agentic-attack-detections-stix2.1.json       the STIX 2.1 bundle
     agentic-attack-detections.ndjson             every rule as one Kibana Security import (generated/elastic_ndjson/)
+    agentic-attack-indicators-template.json      the Elasticsearch index template for the indicators
     agentic-attack-indicators.ndjson             the indicators for its indicator match rule, in _bulk format
     agentic-attack-detections-attack.zip         the ATT&CK Navigator layers, one per framework and one for everything
     agentic-attack-detections-indicators.zip     iocs/indicators.csv and everything under feeds/
     agentic-attack-detections-waf.zip            everything under waf/
     agentic-attack-detections-sentinel.json      the Microsoft Sentinel ARM template with everything (deploy/sentinel/)
     agentic-attack-detections-sentinel.zip       every Microsoft Sentinel template: everything, and one per framework
+    agentic-attack-detections-dashboard-ko.html offline Korean dashboard for Splunk and Elastic exports
     agentic-attack-detections-splunk.tgz         the Splunk app (deploy/splunk/TA-agentic-attack-detections), installable as is
     <file>.md5                                   for each Suricata download above: its MD5, and nothing else, for pfSense
     SHA256SUMS.txt                               SHA-256 of each file above
@@ -192,11 +194,13 @@ def main():
 
     (out / f"{NAME}.ndjson").write_bytes((ROOT / "generated" / "elastic_ndjson" / f"{NAME}.ndjson").read_bytes())
     print(f"{NAME}.ndjson: copied from generated/elastic_ndjson/")
-    (out / "agentic-attack-indicators.ndjson").write_bytes((ROOT / "generated" / "elastic_ndjson" / "agentic-attack-indicators.ndjson").read_bytes())
-    print("agentic-attack-indicators.ndjson: copied from generated/elastic_ndjson/")
+    for filename in ("agentic-attack-indicators.ndjson", "agentic-attack-indicators-template.json"):
+        (out / filename).write_bytes((ROOT / "generated" / "elastic_ndjson" / filename).read_bytes())
+        print(f"{filename}: copied from generated/elastic_ndjson/")
     print(f"{NAME}-attack.zip: {write_zip(out / f'{NAME}-attack.zip', tree(ROOT / 'generated' / 'attack'), version)} layers")
 
-    indicators = [("iocs/indicators.csv", (ROOT / "iocs" / "indicators.csv").read_bytes())] + tree(ROOT / "feeds")
+    indicators = [(f"iocs/{name}", (ROOT / "iocs" / name).read_bytes()) for name in ("indicators.csv", "as-of.txt")]
+    indicators += tree(ROOT / "feeds")
     print(f"{NAME}-indicators.zip: {write_zip(out / f'{NAME}-indicators.zip', indicators, version)} files")
 
     print(f"{NAME}-waf.zip: {write_zip(out / f'{NAME}-waf.zip', tree(ROOT / 'waf'), version)} files")
@@ -211,6 +215,9 @@ def main():
     datasets = {p.name: p.read_text(encoding="utf-8") for p in sorted((ROOT / "feeds" / "suricata").iterdir()) if p.is_file()}
     datasets["agentic-datasets.rules"] = f"# Version {version}\n" + datasets["agentic-datasets.rules"]
     print(f"{NAME}-datasets.tar.gz: {write_splunk_tgz(out / f'{NAME}-datasets.tar.gz', datasets, app='rules')} files from feeds/suricata")
+
+    (out / f"{NAME}-dashboard-ko.html").write_bytes((ROOT / "deploy/dashboard/index.html").read_bytes())
+    print(f"{NAME}-dashboard-ko.html: copied from deploy/dashboard/")
 
     n = write_splunk_tgz(out / f"{NAME}-splunk.tgz", splunk_app_files(version))
     print(f"{NAME}-splunk.tgz: {n} files from deploy/splunk/{SPLUNK_APP}")

@@ -18,10 +18,8 @@
 #   authorization   Authorization header
 #   header_name     a request header with this name is present (case-insensitive by nature)
 #   body            raw request body (Cloudflare: Enterprise only)
-#   ip              addresses from iocs/indicators.csv (type ipv4/ipv6), dropping rows past review_by on `as_of`
+#   ip              addresses from iocs/indicators.csv (type ipv4/ipv6), dropping rows past review_by on the date in iocs/as-of.txt
 # op: contains or starts_with. nocase: values are compared lowercased (write them lowercase here).
-
-as_of: "2026-11-23"   # date used to drop expired addresses; bump it with each release
 
 groups:
   - id: framework-user-agents

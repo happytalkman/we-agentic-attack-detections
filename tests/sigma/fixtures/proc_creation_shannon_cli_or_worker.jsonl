@@ -1,0 +1,9 @@
+{"name": "package name", "expected": true, "event": {"CommandLine": "logger @keygraph/shannon"}}
+{"name": "local start marker", "expected": true, "event": {"CommandLine": "shannon start --url=[sample]"}}
+{"name": "container label", "expected": true, "event": {"CommandLine": "logger shannon.workspace=demo"}}
+{"name": "worker parameters", "expected": true, "event": {"CommandLine": "temporal/worker.js --task-queue demo --workflow-id sample"}}
+{"name": "browser session", "expected": true, "event": {"CommandLine": "playwright-cli -s=agent6"}}
+{"name": "report branding", "expected": true, "event": {"CommandLine": "brand=Shannon | AI Pentester by Keygraph"}}
+{"name": "unknown session number", "expected": false, "event": {"CommandLine": "playwright-cli -s=agent7"}}
+{"name": "ordinary worker", "expected": false, "event": {"CommandLine": "temporal/worker.js --task-queue demo"}}
+{"name": "different CLI name", "expected": false, "event": {"CommandLine": "myshannon start --url=[sample]"}}

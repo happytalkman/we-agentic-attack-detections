@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>WeAgentic · 통합 탐지 대시보드</title>
+<style>{{style.css}}</style>
+<style id="monthStyle">{{monthly.css}}</style>
+</head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 40 44" width="34" height="37" aria-hidden="true"><path fill="#9986fe" d="M20 1 38 8v14L20 43 2 22V8Z"/><path fill="#6248da" d="M2 8 20 27 38 8v14L20 43 2 22Z"/><path fill="none" stroke="white" stroke-width="3.5" stroke-linejoin="round" d="m9 15 6 12 5-10 5 10 6-12"/></svg>WeAgentic</div>
+<div class="caption">보안 관제</div>
+<nav id="nav"></nav>
+<div class="sidefoot">
+<div id="sources"></div>
+<button data-go="help" id="help"></button>
+</div>
+</aside>
+<main>
+<header><div><div class="title"><h1 id="heading"></h1><span id="mode"></span></div><div class="sub" id="subtitle"></div></div>
+<div class="tools"><button id="reset" hidden>예시로 전환</button><button class="secondary" id="report">일일 보고서</button><button class="primary" id="upload"></button></div></header>
+<div id="notice" role="status" hidden></div>
+<div id="deadlines" role="status" aria-live="polite" hidden></div>
+<div id="qualityNotice" role="status" aria-live="polite" hidden></div>
+<section id="filters"></section>
+<div id="content"></div>
+<footer>WeAgentic &nbsp; / &nbsp; Agentic Attack Detections <span>모든 시각은 UTC 기준입니다.</span></footer>
+</main>
+<dialog id="dialog"><div id="modal"></div><button id="close" aria-label="닫기">×</button></dialog>
+<script type="application/json" id="catalog">{{catalog}}</script>
+<script>{{data.js}}</script>
+<script>{{triage.js}}</script>
+<script>{{journal.js}}</script>
+<script>{{quality.js}}</script>
+<script>{{revisions.js}}</script>
+<script>{{daily.js}}</script>
+<script>{{monthly.js}}</script>
+<script>{{improvements.js}}</script>
+<script>{{improvement-ui.js}}</script>
+<script>{{monthly-ui.js}}</script>
+<script>{{revision-ui.js}}</script>
+<script>{{app.js}}</script>
+</body>
+</html>

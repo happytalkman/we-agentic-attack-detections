@@ -1,0 +1,4 @@
+{"name": "product subcommand", "expected": true, "event": {"CommandLine": "python cli.py vulnbot"}}
+{"name": "named directory and init", "expected": true, "event": {"CommandLine": "python /opt/vulnbot/cli.py init"}}
+{"name": "unrelated initializer", "expected": false, "event": {"CommandLine": "python cli.py init"}}
+{"name": "no relevant subcommand", "expected": false, "event": {"CommandLine": "python /opt/vulnbot/cli.py --help"}}

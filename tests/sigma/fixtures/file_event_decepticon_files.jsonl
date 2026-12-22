@@ -1,0 +1,7 @@
+{"name": "home settings", "expected": true, "event": {"TargetFilename": "/home/test/.decepticon/litellm.yaml"}}
+{"name": "Windows install record", "expected": true, "event": {"TargetFilename": "C:\\test\\.decepticon\\install_id"}}
+{"name": "named profile", "expected": true, "event": {"TargetFilename": "/home/test/.sliver-configs/decepticon.cfg"}}
+{"name": "workspace plan", "expected": true, "event": {"TargetFilename": "/tmp/.decepticon/workspace/demo/plan/roe.json"}}
+{"name": "Windows timeline", "expected": true, "event": {"TargetFilename": "C:\\test\\.decepticon\\workspace\\demo\\timeline.jsonl"}}
+{"name": "other compose file", "expected": false, "event": {"TargetFilename": "/tmp/docker-compose.yml"}}
+{"name": "timeline outside workspace", "expected": false, "event": {"TargetFilename": "/tmp/.decepticon/timeline.jsonl"}}
