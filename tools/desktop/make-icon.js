@@ -1,10 +1,11 @@
 "use strict";
-// Draws the "OSS" app icon with Chromium's canvas and writes build/icon.png and the macOS iconset.
+// Builds the app icon from dashboard-icon.png: build/icon.png and the macOS iconset.
 // Run with Electron: `npx electron make-icon.js build`.
 const {app,BrowserWindow}=require("electron");
 const fs=require("node:fs");
 const path=require("node:path");
 
+const SOURCE=path.join(__dirname,"dashboard-icon.png");
 const out=path.resolve(__dirname,process.argv.at(-1)==="make-icon.js"?"build":process.argv.at(-1));
 const ICONSET={
   "icon_16x16.png":16,"icon_16x16@2x.png":32,
@@ -14,47 +15,45 @@ const ICONSET={
   "icon_512x512.png":512,"icon_512x512@2x.png":1024,
 };
 
-// Runs in the page. Large sizes follow the macOS icon grid (an 824 px rounded square on a 1024 px canvas).
-// Small sizes fill more of the canvas and drop the shadow, so the letters keep enough pixels to read at 16-32 px.
-// White on the dashboard's violet is about 6:1 contrast and stays distinct from navy icons beside it on the Desktop.
-function draw(px){
-  const small=px<=64;
-  const c=document.createElement("canvas");
-  c.width=c.height=px;
-  const g=c.getContext("2d");
-  g.scale(px/1024,px/1024);
-  const x=small?40:100, size=1024-2*x, r=size*0.225;
-  g.save();
-  if(!small){g.shadowColor="rgba(0,0,0,0.30)"; g.shadowBlur=24; g.shadowOffsetY=10;}
-  g.beginPath(); g.roundRect(x,x,size,size,r);
-  const bg=g.createLinearGradient(0,x,0,x+size);
-  bg.addColorStop(0,"#6d5ef5"); bg.addColorStop(1,"#4331c9");
-  g.fillStyle=bg; g.fill();
-  g.restore();
-  const family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif";
-  g.letterSpacing=small?"0px":"-12px";
-  let font=400;
-  g.font="900 "+font+"px "+family;
-  font=font*(size*0.80)/g.measureText("OSS").width;
-  g.font="900 "+font+"px "+family;
-  const m=g.measureText("OSS");
-  g.textAlign="center"; g.textBaseline="alphabetic";
-  g.fillStyle="#ffffff";
-  g.fillText("OSS",512,512+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
-  return c.toDataURL("image/png");
+// Runs in the page. Crops the source to its opaque rounded square, then places that square on the
+// macOS icon grid: 824 px of a 1024 px canvas, so it lines up with other icons in the Dock and Finder.
+// Small sizes use more of the canvas so the shield keeps enough pixels at 16-32 px.
+async function draw(src,sizes){
+  const img=new Image(); img.src=src; await img.decode();
+  const W=img.width, H=img.height;
+  const probe=document.createElement("canvas"); probe.width=W; probe.height=H;
+  const pg=probe.getContext("2d"); pg.drawImage(img,0,0);
+  const alpha=pg.getImageData(0,0,W,H).data;
+  // A row or column counts as part of the square when it has a run of opaque pixels; this skips faint specks.
+  const opaque=(count,at)=>{const hits=[];for(let i=0;i<count;i++)hits.push(at(i));return [hits.findIndex(n=>n>50),count-1-[...hits].reverse().findIndex(n=>n>50)];};
+  const [top,bottom]=opaque(H,y=>{let n=0;for(let x=0;x<W;x++)if(alpha[(y*W+x)*4+3]>128)n++;return n;});
+  const [left,right]=opaque(W,x=>{let n=0;for(let y=0;y<H;y++)if(alpha[(y*W+x)*4+3]>128)n++;return n;});
+  const side=Math.max(right-left,bottom-top)+1, cx=(left+right+1)/2, cy=(top+bottom+1)/2;
+  const result={};
+  for(const px of sizes){
+    const c=document.createElement("canvas"); c.width=c.height=px;
+    const g=c.getContext("2d");
+    g.imageSmoothingEnabled=true; g.imageSmoothingQuality="high";
+    const plate=px*(px<=64?944:824)/1024, offset=(px-plate)/2;
+    g.drawImage(img,cx-side/2,cy-side/2,side,side,offset,offset,plate,plate);
+    result[px]=c.toDataURL("image/png");
+  }
+  return result;
 }
 
 app.dock?.hide();
 app.whenReady().then(async()=>{
   const win=new BrowserWindow({show:false});
-  fs.rmSync(path.join(out,"OSS.iconset"),{recursive:true,force:true});
   await win.loadURL("data:text/html,<!DOCTYPE html><html><body></body></html>");
+  const src="data:image/png;base64,"+fs.readFileSync(SOURCE).toString("base64");
+  const sizes=[...new Set(Object.values(ICONSET))];
+  const images=await win.webContents.executeJavaScript("("+draw+")("+JSON.stringify(src)+","+JSON.stringify(sizes)+")");
+  const png=px=>Buffer.from(images[px].split(",")[1],"base64");
   const set=path.join(out,"OSS.iconset");
+  fs.rmSync(set,{recursive:true,force:true});
   fs.mkdirSync(set,{recursive:true});
-  const cache={};
-  const render=async px=>cache[px]??=Buffer.from((await win.webContents.executeJavaScript("("+draw+")("+px+")")).split(",")[1],"base64");
-  for(const [name,px] of Object.entries(ICONSET))fs.writeFileSync(path.join(set,name),await render(px));
-  fs.writeFileSync(path.join(out,"icon.png"),await render(1024));
+  for(const [name,px] of Object.entries(ICONSET))fs.writeFileSync(path.join(set,name),png(px));
+  fs.writeFileSync(path.join(out,"icon.png"),png(1024));
   console.log("아이콘 생성  "+out);
   app.quit();
 }).catch(e=>{console.error(e);app.exit(1);});

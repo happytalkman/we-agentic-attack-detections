@@ -24,12 +24,15 @@ REPO="$repo" NODE_BIN="$node_bin" node -e '
   require("node:fs").writeFileSync("app-config.json",JSON.stringify({repoRoot:process.env.REPO,node:process.env.NODE_BIN},null,2)+"\n");'
 
 arch=$(uname -m); [ "$arch" = "x86_64" ] && arch=x64
+# Ship only main.js, package.json, app-config.json and build/icon.png (the window icon):
+# anything else that lands in build/ or this folder stays out of the app.
 npx electron-packager . OSS \
   --platform=darwin --arch="$arch" \
   --icon=build/OSS.icns \
   --app-bundle-id=com.weagentic.oss-dashboard \
   --out=dist --overwrite \
-  --ignore='^/(dist|build/OSS\.iconset|build\.sh|make-icon\.js|README\.md)($|/)'
+  --ignore='^/(dist|build\.sh|make-icon\.js|dashboard-icon\.png|README\.md)($|/)' \
+  --ignore='^/build/(?!icon\.png$)'
 
 bundle="$here/dist/OSS-darwin-$arch/OSS.app"
 # Changing Electron's Info.plist breaks its signature; Apple silicon refuses to run unsigned code, so sign ad hoc.
